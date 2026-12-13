@@ -1,0 +1,2927 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLASTCONNECT — Nền tảng B2B Gom Nhựa & Xoay Vòng Vốn</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Be Vietnam Pro & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvas: '#F6F7F5',
+            line: '#E4E8E3',
+            ink: {
+              900: '#141C18',
+              600: '#4A5751',
+              400: '#7A8680',
+            },
+            brand: {
+              50: '#ECF3EF',
+              100: '#D5E5DC',
+              600: '#166534',
+              700: '#134230',
+              800: '#0E3325',
+              900: '#092319',
+            }
+          },
+          boxShadow: {
+            card: '0 2px 12px -4px rgba(16, 38, 28, 0.06)',
+            float: '0 14px 34px -10px rgba(16, 38, 28, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: #F6F7F5;
+      color: #141C18;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CFD6D1; border-radius: 9999px; }
+
+    /* Radar pulse for GPS center */
+    @keyframes radarPulse {
+      0% { transform: scale(0.85); opacity: 0.65; }
+      75% { transform: scale(2.0); opacity: 0; }
+      100% { transform: scale(2.0); opacity: 0; }
+    }
+    .radar-ring {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: radarPulse 2.6s infinite ease-out;
+    }
+
+    /* Smooth fade-in */
+    .fade-in {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 999px;
+      background: #D7DFDA;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 18px;
+      width: 18px;
+      border-radius: 50%;
+      background: #134230;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(19, 66, 48, 0.3);
+      margin-top: -6.5px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Existing motion & scroll reveal animations */
+    #pcBar{position:fixed;top:0;left:0;height:3px;width:100%;background:#34d399;transform-origin:0 50%;transform:scaleX(0);z-index:60}
+    /* 4-photo Hero Ken Burns slideshow (24s cycle) */
+    .pc-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:pcSlide 24s infinite}
+    @keyframes pcSlide{0%{opacity:0;transform:scale(1)}4%,25%{opacity:1}31%{opacity:0;transform:scale(1.1)}100%{opacity:0}}
+    .pc-float{animation:pcFloat 5s ease-in-out infinite}
+    @keyframes pcFloat{50%{transform:translateY(-9px)}}
+    #top .lg\:col-span-6>*{animation:pcIn .7s both}
+    #top .lg\:col-span-6>:nth-child(2){animation-delay:.1s}
+    #top .lg\:col-span-6>:nth-child(3){animation-delay:.2s}
+    #top .lg\:col-span-6>:nth-child(4){animation-delay:.3s}
+    #top .lg\:col-span-6>.pc-float{animation:pcFloat 5s ease-in-out infinite}
+    @keyframes pcIn{from{opacity:0;transform:translateY(18px)}}
+    .pc-track{display:flex;width:max-content;animation:pcMove 35s linear infinite}
+    .pc-track:hover{animation-play-state:paused}
+    .pc-track span{padding:0 28px;white-space:nowrap}
+    @keyframes pcMove{to{transform:translateX(-50%)}}
+    .pc-photo{position:relative;overflow:hidden;border-radius:18px;background:#0E3325;min-height:190px;cursor:pointer}
+    .pc-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+    .pc-photo:hover img{transform:scale(1.09)}
+    .pc-photo figcaption{position:absolute;inset:auto 0 0;padding:36px 16px 14px;color:#fff;font-size:13px;font-weight:600;background:linear-gradient(transparent,rgba(9,35,25,.88))}
+    .pc-ticket{background:#fff;border:1px solid #E4E8E3;border-radius:6px;box-shadow:0 24px 50px -18px rgba(16,38,28,.28);transform:rotate(-1.2deg);position:relative}
+    .pc-ticket dl>div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #D5DCD7}
+    .pc-stamp{position:absolute;right:18px;bottom:54px;border:3px double #b91c1c;color:#b91c1c;border-radius:8px;padding:6px 12px;font-weight:800;opacity:0;transform:rotate(-12deg) scale(2.4)}
+    .pc-on .pc-stamp{opacity:.85;transform:rotate(-12deg) scale(1);transition:.35s cubic-bezier(.2,1.6,.4,1) 1.7s}
+    .pc-rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+    .pc-rv.pc-on{opacity:1;transform:none}
+    #workflow .grid>div{transition:opacity .7s,transform .7s,box-shadow .3s}
+    #workflow .grid>div::after{content:"";position:absolute;left:20px;right:20px;top:0;height:3px;background:#166534;transform:scaleX(0);transform-origin:left;transition:transform .8s .4s}
+    #workflow .grid>div.pc-on::after{transform:scaleX(1)}
+    #solutions .grid>div:hover{box-shadow:0 22px 40px -16px rgba(16,38,28,.25)}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pc-rv{opacity:1;transform:none}.pc-stamp{opacity:.85;transform:rotate(-12deg)}}
+  </style>
+</head>
+<body class="min-h-screen bg-canvas text-ink-900 antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: EDITORIAL LANDING PAGE (DEFAULT ENTRY)                        -->
+  <!-- ===================================================================== -->
+  <div id="landingView" class="min-h-screen flex flex-col">
+    <!-- Sticky Clean Navbar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="#top" onclick="event.preventDefault(); window.scrollTo({top:0, behavior:'smooth'})" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center shadow-xs">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5" />
+              <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12" />
+              <path d="m14 16-3 3 3 3" />
+              <path d="M8.293 13.596 7.196 9.5 3.1 10.598" />
+              <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843" />
+              <path d="m13.378 9.633 4.096 1.098 1.097-4.096" />
+            </svg>
+          </div>
+          <span class="font-extrabold tracking-tight text-lg text-ink-900">PLASTCONNECT</span>
+        </a>
+
+        <!-- Desktop Anchor Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink-600">
+          <a href="#solutions" class="hover:text-brand-700 transition" data-i18n="landNavSolutions">Giải pháp</a>
+          <a href="#materials" class="hover:text-brand-700 transition">Nguyên liệu</a>
+          <a href="#workflow" class="hover:text-brand-700 transition" data-i18n="landNavWorkflow">Quy trình</a>
+          <a href="#governance" class="hover:text-brand-700 transition" data-i18n="landNavLegal">Pháp lý</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg border border-line bg-canvas hover:bg-brand-50 text-xs font-bold text-ink-600 transition">
+            <span class="lang-toggle-label">VI | EN</span>
+          </button>
+          <button onclick="openAuthView('login')" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl text-sm font-semibold text-ink-900 hover:bg-brand-50 transition" data-i18n="btnLogin">
+            Đăng nhập
+          </button>
+          <button onclick="openAuthView('register')" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-xs transition" data-i18n="btnRegisterFree">
+            Đăng ký miễn phí
+          </button>
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleLandingMobileMenu()" class="md:hidden p-2 rounded-xl border border-line bg-white text-ink-900" aria-label="Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Menu -->
+      <div id="landingMobileMenu" class="hidden md:hidden border-t border-line bg-white px-4 py-4 space-y-3 shadow-md">
+        <div class="flex flex-col space-y-2 text-sm font-semibold text-ink-600">
+          <a href="#solutions" onclick="toggleLandingMobileMenu()" class="py-1.5 hover:text-brand-700" data-i18n="landNavSolutions">Giải pháp</a>
+          <a href="#materials" onclick="toggleLandingMobileMenu()" class="py-1.5 hover:text-brand-700">Nguyên liệu</a>
+          <a href="#workflow" onclick="toggleLandingMobileMenu()" class="py-1.5 hover:text-brand-700" data-i18n="landNavWorkflow">Quy trình</a>
+          <a href="#governance" onclick="toggleLandingMobileMenu()" class="py-1.5 hover:text-brand-700" data-i18n="landNavLegal">Pháp lý</a>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-line">
+          <button onclick="toggleLandingMobileMenu(); openAuthView('login')" class="py-2.5 rounded-xl border border-line text-sm font-semibold text-ink-900" data-i18n="btnLogin">Đăng nhập</button>
+          <button onclick="toggleLandingMobileMenu(); openAuthView('register')" class="py-2.5 rounded-xl bg-brand-700 text-white text-sm font-semibold" data-i18n="btnRegisterFree">Đăng ký miễn phí</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Editorial Asymmetric Hero -->
+    <section id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-16 lg:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left 6 cols -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+            <span data-i18n="heroPill">Nền tảng gom đơn & đối soát nhựa tái chế B2B</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-ink-900 tracking-tight leading-[1.15]" data-i18n="heroTitle">
+            Gom đủ sản lượng. Xoay vòng vốn nhanh. Minh bạch từng phiếu cân.
+          </h1>
+
+          <p class="text-base text-ink-600 leading-relaxed max-w-xl" data-i18n="heroDesc">
+            Kết nối trực tiếp Nhà máy tái chế, Xưởng gom đầu mối và Vựa vệ tinh. Tách đơn theo công suất thực, khóa phiếu cân GPS 2 bên và thanh toán thẳng liên ngân hàng — không giữ tiền trung gian.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <button onclick="openAuthView('login')" class="px-6 py-3.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+              <span data-i18n="heroCtaLogin">Đăng nhập vào hệ thống</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button onclick="enterDemoApp()" class="px-6 py-3.5 rounded-xl bg-white hover:bg-brand-50 text-ink-900 border border-line font-semibold text-sm shadow-card transition flex items-center justify-center gap-2">
+              <i data-lucide="play-circle" class="w-4 h-4 text-brand-700"></i>
+              <span data-i18n="heroCtaDemo">Xem bản demo ngay</span>
+            </button>
+          </div>
+
+          <div class="text-xs text-ink-400 flex items-center gap-2 pt-1">
+            <span data-i18n="heroNewUser">Chưa có tài khoản doanh nghiệp?</span>
+            <button onclick="openAuthView('register')" class="font-semibold text-brand-700 hover:underline" data-i18n="heroRegisterLink">Đăng ký xác thực 3 bước →</button>
+          </div>
+        </div>
+
+        <!-- Right 6 cols: 4-Photo Real Slideshow + 2 Crisp Floating Editorial Cards -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-3xl overflow-hidden border border-line shadow-float bg-brand-900 aspect-[4/3]">
+            <img
+              src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1400&q=80"
+              alt="Cơ sở phân loại nhựa tái chế công nghiệp"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'"
+            />
+            <img class="pc-slide" style="animation-delay:0s" src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1400&q=80" alt="Phân loại nhựa tái chế" onerror="this.remove()" />
+            <img class="pc-slide" style="animation-delay:6s" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bales%20of%20PET%20bottles%20closeup.jpg?width=960" alt="Kiện PET ép chặt thực tế" onerror="this.remove()" />
+            <img class="pc-slide" style="animation-delay:12s" src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=1400&q=80" alt="Nguyên liệu nhựa tái chế" onerror="this.remove()" />
+            <img class="pc-slide" style="animation-delay:18s" src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1400&q=80" alt="Dây chuyền nhà máy tái chế" onerror="this.remove()" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-900/45 via-transparent to-transparent"></div>
+          </div>
+
+          <!-- Floating Card 1: Verified Batch -->
+          <div class="pc-float hidden sm:flex items-center gap-3 bg-white border border-line rounded-2xl p-3.5 shadow-float absolute -bottom-5 left-5 max-w-xs">
+            <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+              <i data-lucide="file-check-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-bold text-ink-900">#BATCH-HDPE-01</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-brand-50 text-brand-600">Đã xuất HĐĐT</span>
+              </div>
+              <p class="text-xs text-ink-600 mt-0.5">25 Tấn HDPE • Phiếu cân GPS đã khóa</p>
+            </div>
+          </div>
+
+          <!-- Floating Card 2: Zero-Custody -->
+          <div class="pc-float hidden sm:flex items-center gap-2.5 bg-white border border-line rounded-2xl px-4 py-3 shadow-float absolute -top-4 right-5">
+            <div class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="landmark" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-ink-900">100% Zero-Custody</div>
+              <div class="text-[11px] text-ink-600">Tiền chuyển thẳng liên ngân hàng</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-brand-800 text-brand-100 text-xs font-semibold overflow-hidden flex items-center mb-10">
+      <b class="shrink-0 z-10 bg-brand-900 text-white px-4 py-3">Dữ liệu minh họa</b>
+      <div class="overflow-hidden flex-1"><div class="pc-track"><span>HDPE ép kiện: 25 tấn, phiếu cân đã khóa</span><span>PET trong: 12,4 tấn, đang giao đợt 2</span><span>PP hạt xay: 8 tấn, đã đối soát VietQR</span><span>LDPE màng: 6,5 tấn, chờ kết quả KCS</span><span>PVC cứng: 4 tấn, đã xuất HĐĐT</span><span>HDPE ép kiện: 25 tấn, phiếu cân đã khóa</span><span>PET trong: 12,4 tấn, đang giao đợt 2</span><span>PP hạt xay: 8 tấn, đã đối soát VietQR</span><span>LDPE màng: 6,5 tấn, chờ kết quả KCS</span><span>PVC cứng: 4 tấn, đã xuất HĐĐT</span></div></div>
+    </div>
+
+    <!-- Clean Metric Strip -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+      <div class="bg-white rounded-2xl border border-line shadow-card grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-line">
+        <div class="p-6">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-brand-700">0₫</div>
+          <div class="text-xs font-bold text-ink-900 mt-1">Tiền giữ trung gian</div>
+          <p class="text-xs text-ink-400 mt-1">VietQR chuyển trực tiếp tài khoản đối tác</p>
+        </div>
+        <div class="p-6">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-brand-700">VNeID L2</div>
+          <div class="text-xs font-bold text-ink-900 mt-1">Xác thực pháp lý & MST</div>
+          <p class="text-xs text-ink-400 mt-1">Đối chiếu CCCD gắn chip và Giấy phép KD</p>
+        </div>
+        <div class="p-6">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-brand-700">4-Way</div>
+          <div class="text-xs font-bold text-ink-900 mt-1">Sổ đối soát tự khớp</div>
+          <p class="text-xs text-ink-400 mt-1">Phiếu cân — Tiền — Hóa đơn — Chất lượng</p>
+        </div>
+        <div class="p-6">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-brand-700">3 Đợt</div>
+          <div class="text-xs font-bold text-ink-900 mt-1">Xoay vòng vốn gối đầu</div>
+          <p class="text-xs text-ink-400 mt-1">Tách đơn 100t thành lô 25t–50t linh hoạt</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Roles Section with Real Photos -->
+    <section id="solutions" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-20">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Giải pháp chuyên biệt</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-900 mt-2">Thiết kế cho từng mắt xích trong chuỗi nhựa tái chế</h2>
+        <p class="text-sm text-ink-600 mt-2">Phân quyền rõ ràng cho 3 vai trò, đồng bộ dữ liệu vận hành theo thời gian thực.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Role 1: Factory -->
+        <div class="bg-white rounded-2xl border border-line shadow-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="aspect-[16/10] bg-brand-900 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" alt="Nhà máy tái chế" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-ink-900">Nhà máy tái chế</h3>
+                <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-50 text-brand-700">FACTORY</span>
+              </div>
+              <ul class="space-y-2 text-xs text-ink-600">
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>Mở kỳ gom lớn & chia đợt giao theo tiến độ</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>Nhập kết quả KCS, tự động tính tỷ lệ trừ hao hụt</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>Nhận đầy đủ Hóa đơn điện tử hợp lệ theo từng lô</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openAuthView('register', 'FACTORY')" class="w-full py-2.5 rounded-xl border border-line hover:border-brand-700 hover:bg-brand-50 text-ink-900 text-xs font-bold transition">
+              Đăng ký vai trò Nhà máy →
+            </button>
+          </div>
+        </div>
+
+        <!-- Role 2: Workshop -->
+        <div class="bg-white rounded-2xl border border-line shadow-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="aspect-[16/10] bg-brand-900 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Xưởng gom đầu mối" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-ink-900">Xưởng gom đầu mối</h3>
+                <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-50 text-brand-700">WORKSHOP</span>
+              </div>
+              <ul class="space-y-2 text-xs text-ink-600">
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>Quét vựa vệ tinh theo bán kính GPS & trữ lượng dư</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>Tách đơn theo hạn mức vốn, xoay vòng tiền gối đầu</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>Mời Vựa/CTV qua link Zalo & quản lý hồ sơ MST</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openAuthView('register', 'WORKSHOP')" class="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition">
+              Đăng ký vai trò Xưởng gom →
+            </button>
+          </div>
+        </div>
+
+        <!-- Role 3: Depot -->
+        <div class="bg-white rounded-2xl border border-line shadow-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="aspect-[16/10] bg-brand-900 overflow-hidden">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Plastic%20bottles%20for%20recycling.jpg?width=960" alt="Vựa vệ tinh" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-ink-900">Vựa vệ tinh / CTV</h3>
+                <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-50 text-brand-700">DEPOT</span>
+              </div>
+              <ul class="space-y-2 text-xs text-ink-600">
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>Đăng nguồn hàng HDPE, PP, PET tiếp cận xưởng lớn</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>Chụp phiếu cân thực tế có GPS & thời gian khóa cứng</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>Nhận tiền trực tiếp qua VietQR ngay khi giao lô</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openAuthView('register', 'DEPOT')" class="w-full py-2.5 rounded-xl border border-line hover:border-brand-700 hover:bg-brand-50 text-ink-900 text-xs font-bold transition">
+              Đăng ký vai trò Vựa vệ tinh →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Field Photos & Weighing Slip Section -->
+    <section id="field" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 pc-rv">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-900">Từ bãi vựa đến dây chuyền, mỗi chuyến hàng đều có phiếu</h2>
+        <span class="text-xs text-ink-400">Bấm vào ảnh để phóng to kiểm chứng</span>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <figure class="pc-photo pc-rv" onclick="openLightbox('https://commons.wikimedia.org/wiki/Special:FilePath/Recyclables.JPG?width=960', 'Chai nhựa trên xe bán tải chờ tái chế', 'Ảnh: Streetwise Cycle, Wikimedia Commons')">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Recyclables.JPG?width=960" alt="Chai nhựa trên xe bán tải chờ tái chế" loading="lazy" onerror="this.remove()" />
+            <figcaption>Chai nhựa trên xe bán tải chờ tái chế<a href="https://commons.wikimedia.org/wiki/File:Recyclables.JPG" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="block text-[10px] font-normal opacity-80 underline">Ảnh: Streetwise Cycle, Wikimedia Commons</a></figcaption>
+          </figure>
+          <figure class="pc-photo pc-rv" onclick="openLightbox('https://commons.wikimedia.org/wiki/Special:FilePath/A%20man%20caring%20used%20plastic%20bottle%20%2Cready%20to%20sell%20to%20recycling%20company.jpg?width=960', 'Chở chai đã gom đi bán', 'Ảnh: Wikimedia Commons')">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20man%20caring%20used%20plastic%20bottle%20%2Cready%20to%20sell%20to%20recycling%20company.jpg?width=960" alt="Chở chai đã gom đi bán" loading="lazy" onerror="this.remove()" />
+            <figcaption>Chở chai đã gom đi bán<a href="https://commons.wikimedia.org/wiki/File:A_man_caring_used_plastic_bottle_%2Cready_to_sell_to_recycling_company.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="block text-[10px] font-normal opacity-80 underline">Ảnh: tác giả tại trang gốc, Wikimedia Commons</a></figcaption>
+          </figure>
+          <figure class="pc-photo pc-rv" onclick="openLightbox('https://commons.wikimedia.org/wiki/Special:FilePath/Plastic%20bottles%20for%20recycling.jpg?width=960', 'Chai đã phân loại, Ptuj (Slovenia)', 'Ảnh: Radulf del Maresme, Wikimedia Commons')">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Plastic%20bottles%20for%20recycling.jpg?width=960" alt="Chai đã phân loại, Ptuj (Slovenia)" loading="lazy" onerror="this.remove()" />
+            <figcaption>Chai đã phân loại, Ptuj (Slovenia)<a href="https://commons.wikimedia.org/wiki/File:Plastic_bottles_for_recycling.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="block text-[10px] font-normal opacity-80 underline">Ảnh: Radulf del Maresme, Wikimedia Commons</a></figcaption>
+          </figure>
+          <figure class="pc-photo pc-rv" onclick="openLightbox('https://commons.wikimedia.org/wiki/Special:FilePath/Bales%20of%20PET%20bottles%20closeup.jpg?width=960', 'Kiện PET ép chặt, San Jose (Mỹ)', 'Ảnh: Grendelkhan, Wikimedia Commons')">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bales%20of%20PET%20bottles%20closeup.jpg?width=960" alt="Kiện PET ép chặt, San Jose (Mỹ)" loading="lazy" onerror="this.remove()" />
+            <figcaption>Kiện PET ép chặt, San Jose (Mỹ)<a href="https://commons.wikimedia.org/wiki/File:Bales_of_PET_bottles_closeup.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="block text-[10px] font-normal opacity-80 underline">Ảnh: Grendelkhan, Wikimedia Commons</a></figcaption>
+          </figure>
+          <figure class="pc-photo pc-rv" onclick="openLightbox('https://commons.wikimedia.org/wiki/Special:FilePath/Bales%20of%20PET%20bottles%20stacked.jpg?width=960', 'Kiện PET xếp chồng, San Jose (Mỹ)', 'Ảnh: Grendelkhan, Wikimedia Commons')">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bales%20of%20PET%20bottles%20stacked.jpg?width=960" alt="Kiện PET xếp chồng, San Jose (Mỹ)" loading="lazy" onerror="this.remove()" />
+            <figcaption>Kiện PET xếp chồng, San Jose (Mỹ)<a href="https://commons.wikimedia.org/wiki/File:Bales_of_PET_bottles_stacked.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="block text-[10px] font-normal opacity-80 underline">Ảnh: Grendelkhan, Wikimedia Commons</a></figcaption>
+          </figure>
+          <figure class="pc-photo pc-rv" onclick="openLightbox('https://commons.wikimedia.org/wiki/Special:FilePath/PET-Flaschen-Recycling%20in%20Frauenfeld%20%282021%29.jpg?width=960', 'Bãi kiện PET, Frauenfeld (Thụy Sĩ)', 'Ảnh: JoachimKohler-HB, Wikimedia Commons')">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/PET-Flaschen-Recycling%20in%20Frauenfeld%20%282021%29.jpg?width=960" alt="Bãi kiện PET, Frauenfeld (Thụy Sĩ)" loading="lazy" onerror="this.remove()" />
+            <figcaption>Bãi kiện PET, Frauenfeld (Thụy Sĩ)<a href="https://commons.wikimedia.org/wiki/File:PET-Flaschen-Recycling_in_Frauenfeld_%282021%29.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="block text-[10px] font-normal opacity-80 underline">Ảnh: JoachimKohler-HB, Wikimedia Commons</a></figcaption>
+          </figure>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="pc-ticket pc-rv p-6 text-sm">
+            <div class="flex justify-between items-baseline mb-3">
+              <b class="text-base">Phiếu cân điện tử</b>
+              <span class="font-mono text-xs text-ink-400">Phiếu mẫu</span>
+            </div>
+            <!-- Field Thumbnail + GPS inside Weighing Slip -->
+            <div onclick="openLightbox('https://commons.wikimedia.org/wiki/Special:FilePath/Bales%20of%20PET%20bottles%20stacked.jpg?width=960', 'Ảnh hiện trường phiếu cân #36C-123.45', 'GPS: 10.9465° N, 106.8235° E • 15/11/2026 09:42')" class="cursor-pointer group relative rounded-xl overflow-hidden border border-line mb-3 aspect-[16/9] bg-brand-900">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bales%20of%20PET%20bottles%20stacked.jpg?width=960" alt="Ảnh hiện trường phiếu cân" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.style.display='none'" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-900/85 to-transparent px-3 py-2 text-white flex items-center justify-between text-[10px]">
+                <span class="font-mono text-emerald-200 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> 10.9465° N, 106.8235° E</span>
+                <span class="font-semibold">Ảnh khóa GPS</span>
+              </div>
+            </div>
+            <dl>
+              <div><dt class="text-ink-600">Biển số xe</dt><dd class="font-mono font-bold">36C-123.45</dd></div>
+              <div><dt class="text-ink-600">Loại hàng</dt><dd class="font-mono font-bold">HDPE ép kiện</dd></div>
+              <div><dt class="text-ink-600">Cân tổng</dt><dd class="font-mono font-bold"><span data-kg="18460">18.460</span> kg</dd></div>
+              <div><dt class="text-ink-600">Cân bì</dt><dd class="font-mono font-bold"><span data-kg="8120">8.120</span> kg</dd></div>
+              <div><dt class="text-ink-600">Khối lượng hàng</dt><dd class="font-mono font-bold"><span data-kg="10340" class="text-brand-700 text-lg">10.340</span> kg</dd></div>
+            </dl>
+            <p class="text-xs text-ink-400 mt-4">Tọa độ GPS và giờ cân được ghi cùng ảnh hiện trường.</p>
+            <div class="pc-stamp">ĐÃ KHÓA</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Recycling Material Categories Showcase -->
+    <section id="materials" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 pc-rv">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Danh mục nguyên liệu</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-900 mt-1.5">Nguồn hàng nhựa tái chế chuẩn hóa theo lô</h2>
+        </div>
+        <span class="text-xs text-ink-400">Bấm từng thẻ ảnh để xem chi tiết</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <figure class="pc-photo pc-rv min-h-[220px]" onclick="openLightbox('https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=900&q=80', 'HDPE ép kiện sạch — Độ ẩm < 2%', 'Tiêu chuẩn giao thẳng Nhà máy tái chế')">
+          <img src="https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=900&q=80" alt="HDPE ép kiện" loading="lazy" onerror="this.remove()" />
+          <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-brand-900/75 text-white font-mono text-[10px] font-bold">HDPE</span>
+          <figcaption>HDPE ép kiện<span class="block text-[11px] font-normal text-brand-100/90 mt-0.5">Ép kiện chuẩn, độ ẩm &lt; 2%</span></figcaption>
+        </figure>
+        <figure class="pc-photo pc-rv min-h-[220px]" onclick="openLightbox('https://commons.wikimedia.org/wiki/Special:FilePath/Bales%20of%20PET%20bottles%20closeup.jpg?width=960', 'PET trong phân loại — Đã tách nắp & nhãn', 'Nguồn hàng ổn định từ các vựa vệ tinh')">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bales%20of%20PET%20bottles%20closeup.jpg?width=960" alt="PET trong phân loại" loading="lazy" onerror="this.remove()" />
+          <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-brand-900/75 text-white font-mono text-[10px] font-bold">PET</span>
+          <figcaption>PET trong phân loại<span class="block text-[11px] font-normal text-brand-100/90 mt-0.5">Phân màu rõ, ép kiện chặt</span></figcaption>
+        </figure>
+        <figure class="pc-photo pc-rv min-h-[220px]" onclick="openLightbox('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1400&q=80', 'PP xay mảnh — Sẵn sàng cấp liệu', 'Kiểm định KCS đầu vào minh bạch')">
+          <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1400&q=80" alt="PP xay mảnh" loading="lazy" onerror="this.remove()" />
+          <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-brand-900/75 text-white font-mono text-[10px] font-bold">PP</span>
+          <figcaption>PP xay mảnh<span class="block text-[11px] font-normal text-brand-100/90 mt-0.5">Rửa sạch, đóng bao Jumbo</span></figcaption>
+        </figure>
+        <figure class="pc-photo pc-rv min-h-[220px]" onclick="openLightbox('https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80', 'Kho tập kết đầu mối — Công suất 50–100 tấn', 'Sẵn sàng gom đơn và xoay vòng vốn theo đợt')">
+          <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80" alt="Kho tập kết đầu mối" loading="lazy" onerror="this.remove()" />
+          <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-brand-900/75 text-white font-mono text-[10px] font-bold">HUB</span>
+          <figcaption>Kho tập kết đầu mối<span class="block text-[11px] font-normal text-brand-100/90 mt-0.5">Gom lô lớn, giao xe tải trực tiếp</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4-Step Visual Workflow with Real Cover Photos -->
+    <section id="workflow" class="bg-white border-y border-line py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Quy trình vận hành</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-900 mt-2">4 bước khép kín từ định danh đến xuất hóa đơn</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div class="relative rounded-2xl bg-canvas border border-line overflow-hidden group">
+            <div class="aspect-[16/9] bg-brand-900 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80" alt="Định danh doanh nghiệp" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-5">
+              <div class="font-mono text-xs font-bold text-brand-700 mb-2">01 / ĐỊNH DANH</div>
+              <h3 class="text-sm font-bold text-ink-900">Xác thực VNeID & MST</h3>
+              <p class="text-xs text-ink-600 mt-1.5 leading-relaxed">Đăng ký SĐT/OTP, tra cứu tự động Mã số thuế doanh nghiệp và gắn huy hiệu xác thực mức 2.</p>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl bg-canvas border border-line overflow-hidden group">
+            <div class="aspect-[16/9] bg-brand-900 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80" alt="Quét vựa và tách lô" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-5">
+              <div class="font-mono text-xs font-bold text-brand-700 mb-2">02 / KẾT NỐI</div>
+              <h3 class="text-sm font-bold text-ink-900">Quét vựa & Tách lô</h3>
+              <p class="text-xs text-ink-600 mt-1.5 leading-relaxed">Tìm vựa vệ tinh trong bán kính 5–50km, kiểm tra lịch sử cờ đỏ và tách đơn con tự động sinh mã lô.</p>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl bg-canvas border border-line overflow-hidden group">
+            <div class="aspect-[16/9] bg-brand-900 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" alt="Kiểm chứng phiếu cân và KCS" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-5">
+              <div class="font-mono text-xs font-bold text-brand-700 mb-2">03 / KIỂM CHỨNG</div>
+              <h3 class="text-sm font-bold text-ink-900">Phiếu cân & Chất lượng</h3>
+              <p class="text-xs text-ink-600 mt-1.5 leading-relaxed">Xác nhận phiếu cân 2 bên kèm ảnh chụp thực tế khóa tọa độ GPS và thời gian bất biến.</p>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl bg-canvas border border-line overflow-hidden group">
+            <div class="aspect-[16/9] bg-brand-900 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1400&q=80" alt="Tất toán VietQR và xuất HĐĐT" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-5">
+              <div class="font-mono text-xs font-bold text-brand-700 mb-2">04 / TẤT TOÁN</div>
+              <h3 class="text-sm font-bold text-ink-900">VietQR & Xuất HĐĐT</h3>
+              <p class="text-xs text-ink-600 mt-1.5 leading-relaxed">Chuyển khoản trực tiếp liên ngân hàng, tự động đối soát SePay và phát hành hóa đơn điện tử.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legal & Governance Trust Banner with Real Factory Background -->
+    <section id="governance" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+      <div class="bg-brand-700 text-white rounded-3xl p-8 sm:p-12 shadow-float relative overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1400&q=80"
+          alt="Nhà máy tái chế công nghiệp"
+          class="absolute inset-0 w-full h-full object-cover opacity-20"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-900/95 via-brand-800/88 to-brand-700/80"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-brand-100">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span>Tuân thủ pháp lý & Bảo mật dữ liệu</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+              Kiến trúc Zero-Custody & Sổ cái Append-Only minh bạch tuyệt đối
+            </h2>
+            <p class="text-sm text-brand-100/90 leading-relaxed max-w-2xl">
+              Tiền luôn luân chuyển trực tiếp giữa tài khoản ngân hàng của các bên qua VietQR/SePay; PLASTCONNECT chỉ lưu trữ dữ liệu vận hành trên sổ cái chỉ-ghi-thêm (PostgreSQL RLS) phục vụ đối soát và kiểm toán.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+            <button onclick="openAuthView('register')" class="px-6 py-3.5 rounded-xl bg-white hover:bg-brand-50 text-brand-800 font-bold text-sm transition text-center">
+              Bắt đầu sử dụng PLASTCONNECT
+            </button>
+            <button onclick="enterDemoApp()" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition text-center">
+              Trải nghiệm bảng điều hành Demo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-line bg-white py-8 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-400">
+        <div class="font-bold text-ink-900">PLASTCONNECT © 2026 — Nền tảng gom nhựa tái chế B2B</div>
+        <div class="flex items-center gap-5">
+          <span>Zero-Custody Compliance</span>
+          <span>•</span>
+          <span>PostgreSQL Append-Only Ledger</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: AUTHENTICATION (SPLIT PC LAYOUT — QUICK LOGIN & 3-STEP REG)   -->
+  <!-- ===================================================================== -->
+  <div id="authView" class="hidden min-h-screen bg-canvas flex flex-col lg:flex-row">
+    <!-- Left Column (Desktop): Atmospheric Real Photo & Trust Story -->
+    <div class="hidden lg:flex lg:w-[44%] relative bg-brand-900 text-white p-10 flex-col justify-between overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=1200&q=80"
+        alt="Chuỗi cung ứng tái chế"
+        class="absolute inset-0 w-full h-full object-cover opacity-30"
+        onerror="this.style.display='none'"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-brand-900/70 via-brand-800/80 to-brand-900/95"></div>
+
+      <div class="relative z-10 flex items-center justify-between">
+        <button onclick="showLanding()" class="flex items-center gap-2.5 text-left">
+          <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
+            <i data-lucide="recycle" class="w-5 h-5 text-white"></i>
+          </div>
+          <span class="font-extrabold text-lg tracking-tight">PLASTCONNECT</span>
+        </button>
+      </div>
+
+      <div class="relative z-10 space-y-6 max-w-md">
+        <h2 class="text-3xl font-extrabold leading-snug">Minh bạch hóa từng tấn nhựa tái chế từ vựa đến nhà máy.</h2>
+        <ul class="space-y-3 text-sm text-brand-100">
+          <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-300 shrink-0"></i><span>Xác thực danh tính VNeID & Mã số thuế doanh nghiệp</span></li>
+          <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-300 shrink-0"></i><span>Tách lô thông minh theo năng lực xoay vòng vốn</span></li>
+          <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-300 shrink-0"></i><span>Thanh toán VietQR trực tiếp & tự động xuất HĐĐT</span></li>
+        </ul>
+      </div>
+
+      <div class="relative z-10 text-xs text-brand-100/70">
+        PLASTCONNECT B2B • Hệ thống vận hành chuẩn kiểm toán
+      </div>
+    </div>
+
+    <!-- Right Column: Clean White Auth Card -->
+    <div class="flex-1 flex flex-col min-h-screen">
+      <div class="px-4 sm:px-8 h-16 flex items-center justify-between border-b border-line bg-white lg:bg-transparent lg:border-none">
+        <button onclick="showLanding()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-600 hover:text-brand-700 transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Quay lại trang giới thiệu</span>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <button onclick="openApiConfigModal()" class="api-status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-line bg-white hover:bg-canvas text-[11px] font-bold text-ink-600 transition" title="Kiểm tra hoặc đổi địa chỉ FastAPI">
+            <span class="api-status-dot w-2 h-2 rounded-full bg-amber-500"></span>
+            <span class="api-status-text">Demo Offline</span>
+          </button>
+          <button onclick="enterDemoApp()" class="text-xs font-bold text-brand-700 hover:underline">
+            Vào nhanh bản Demo →
+          </button>
+        </div>
+      </div>
+
+      <div id="authCardContainer" class="flex-1 flex items-center justify-center p-4 sm:p-8">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: MAIN DASHBOARD APP (ADAPTIVE PC SIDEBAR + MOBILE BOTTOM BAR)  -->
+  <!-- ===================================================================== -->
+  <div id="appView" class="hidden min-h-screen flex bg-canvas">
+    <!-- Desktop Fixed Left Sidebar (248px) -->
+    <aside class="hidden lg:flex lg:flex-col w-[248px] shrink-0 fixed inset-y-0 left-0 bg-white border-r border-line z-30">
+      <!-- Brand Header -->
+      <div class="h-16 px-5 flex items-center gap-2.5 border-b border-line">
+        <div class="w-8 h-8 rounded-lg bg-brand-700 text-white flex items-center justify-center">
+          <i data-lucide="recycle" class="w-4 h-4"></i>
+        </div>
+        <span class="font-extrabold tracking-tight text-base text-ink-900">PLASTCONNECT</span>
+      </div>
+
+      <!-- Active User Pill -->
+      <div class="p-4 border-b border-line">
+        <div class="p-3 rounded-xl bg-canvas border border-line flex items-center gap-3">
+          <div id="sideAvatar" class="w-9 h-9 rounded-full bg-brand-700 text-white font-bold text-xs flex items-center justify-center shrink-0">XA</div>
+          <div class="min-w-0 flex-1">
+            <div id="sideUserName" class="text-xs font-bold text-ink-900 truncate">Xưởng Gom A</div>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="inline-flex items-center gap-0.5 text-[10px] font-bold text-brand-600">
+                <i data-lucide="shield-check" class="w-3 h-3"></i> VNeID L2
+              </span>
+              <span class="text-ink-400">•</span>
+              <span class="text-[10px] font-bold text-ink-600">Gói Pro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Clean Navigation Items -->
+      <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+        <button onclick="navigateTo('home')" id="side-home" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-2.5"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span data-i18n="navHome">Tổng quan</span></span>
+        </button>
+        <button onclick="navigateTo('map')" id="side-map" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-2.5"><i data-lucide="map-pin" class="w-4 h-4"></i><span data-i18n="navMap">Bản đồ vựa</span></span>
+        </button>
+        <button onclick="navigateTo('batches')" id="side-batches" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-2.5"><i data-lucide="package-check" class="w-4 h-4"></i><span data-i18n="navBatches">Lô hàng & QR</span></span>
+          <span id="sideBatchBadge" class="px-1.5 py-0.5 rounded-full bg-red-100 text-red-700 font-mono text-[10px] font-bold">1</span>
+        </button>
+        <button onclick="navigateTo('listings')" id="side-listings" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-2.5"><i data-lucide="clipboard-list" class="w-4 h-4"></i><span data-i18n="navListings">Tin đăng của tôi</span></span>
+        </button>
+        <button onclick="navigateTo('profile')" id="side-profile" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-2.5"><i data-lucide="building-2" class="w-4 h-4"></i><span data-i18n="navProfile">Hồ sơ & MST</span></span>
+        </button>
+        <button onclick="navigateTo('ledger')" id="side-ledger" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-2.5"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i><span data-i18n="navLedger">Sổ cái & KYC</span></span>
+        </button>
+      </nav>
+
+      <!-- Bottom Sidebar Actions -->
+      <div class="p-3 border-t border-line space-y-1">
+        <button onclick="openApiConfigModal()" class="api-status-badge w-full flex items-center justify-between px-3 py-2 rounded-xl border border-line bg-canvas hover:bg-brand-50 text-[11px] font-bold text-ink-600 transition mb-1" title="Kiểm tra hoặc đổi địa chỉ FastAPI">
+          <span class="flex items-center gap-2">
+            <span class="api-status-dot w-2 h-2 rounded-full bg-amber-500"></span>
+            <span class="api-status-text">Demo Offline</span>
+          </span>
+          <i data-lucide="settings-2" class="w-3.5 h-3.5 text-ink-400"></i>
+        </button>
+        <button onclick="showLanding()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-ink-600 hover:bg-canvas transition">
+          <i data-lucide="globe" class="w-4 h-4"></i>
+          <span>Trang giới thiệu</span>
+        </button>
+        <button onclick="logoutToLanding()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-ink-600 hover:bg-red-50 hover:text-red-700 transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Đăng xuất</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Right Area -->
+    <div class="flex-1 lg:pl-[248px] flex flex-col min-w-0 w-full">
+      <!-- Top Bar (PC & Mobile) -->
+      <header class="sticky top-0 z-20 h-16 bg-white/90 backdrop-blur-md border-b border-line px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <!-- Left: Mobile Brand or PC Page Title -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="lg:hidden w-8 h-8 rounded-lg bg-brand-700 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="recycle" class="w-4 h-4"></i>
+          </div>
+          <h2 id="topBarTitle" class="text-base sm:text-lg font-bold text-ink-900 truncate">Tổng quan</h2>
+        </div>
+
+        <!-- Right: Quick Action, Language, Notification Bell, Mobile Sheet -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button onclick="openGeoModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition shadow-xs">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span data-i18n="btnQuickFindYard">Tìm vựa gần nhất</span>
+          </button>
+
+          <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg border border-line bg-canvas hover:bg-brand-50 text-xs font-bold text-ink-600 transition">
+            <span class="lang-toggle-label">VI | EN</span>
+          </button>
+
+          <!-- Notification Bell -> Opens Slide-Over Drawer -->
+          <button onclick="toggleNotifDrawer()" class="relative p-2 rounded-xl border border-line bg-white hover:bg-canvas text-ink-900 transition" aria-label="Thông báo">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="topNotifBadge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center">3</span>
+          </button>
+
+          <!-- Mobile Extra Sheet Button -->
+          <button onclick="toggleMobileMoreSheet()" class="lg:hidden p-2 rounded-xl border border-line bg-white text-ink-900" aria-label="Thêm">
+            <i data-lucide="more-vertical" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Screen Content -->
+      <main id="appMainContent" class="flex-1 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-10 max-w-6xl w-full mx-auto">
+        <!-- Rendered dynamically -->
+      </main>
+    </div>
+
+    <!-- Mobile Fixed 5-Tab Bottom Bar -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-line px-2 py-1.5">
+      <div class="grid grid-cols-5 gap-1">
+        <button onclick="navigateTo('home')" id="mob-home" class="mob-nav-btn flex flex-col items-center py-1.5 rounded-xl transition">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[10px] font-semibold">Tổng quan</span>
+        </button>
+        <button onclick="navigateTo('map')" id="mob-map" class="mob-nav-btn flex flex-col items-center py-1.5 rounded-xl transition">
+          <i data-lucide="map-pin" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[10px] font-semibold">Bản đồ</span>
+        </button>
+        <button onclick="navigateTo('batches')" id="mob-batches" class="mob-nav-btn relative flex flex-col items-center py-1.5 rounded-xl transition">
+          <span id="mobBatchBadge" class="absolute top-0.5 right-3 w-4 h-4 rounded-full bg-red-600 text-white text-[9px] font-bold flex items-center justify-center">1</span>
+          <i data-lucide="package-check" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[10px] font-semibold">Lô & QR</span>
+        </button>
+        <button onclick="navigateTo('listings')" id="mob-listings" class="mob-nav-btn flex flex-col items-center py-1.5 rounded-xl transition">
+          <i data-lucide="clipboard-list" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[10px] font-semibold">Tin đăng</span>
+        </button>
+        <button onclick="navigateTo('profile')" id="mob-profile" class="mob-nav-btn flex flex-col items-center py-1.5 rounded-xl transition">
+          <i data-lucide="building-2" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[10px] font-semibold">Hồ sơ</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER NOTIFICATION DRAWER                                        -->
+  <!-- ===================================================================== -->
+  <div id="notifDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-ink-900/40 backdrop-blur-[1px] flex justify-end" onclick="if(event.target===this) toggleNotifDrawer()">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl border-l border-line flex flex-col fade-in">
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-ink-900">Thông báo hệ thống</h3>
+          <p class="text-xs text-ink-400">Cập nhật kỳ gom, phiếu cân, tiền vào SePay & KCS</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="markAllNotifsRead()" class="text-xs font-semibold text-brand-700 hover:underline">Đọc tất cả</button>
+          <button onclick="toggleNotifDrawer()" class="p-1.5 rounded-lg hover:bg-canvas text-ink-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+      <div id="notifDrawerList" class="flex-1 overflow-y-auto divide-y divide-line">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE MORE SHEET (Sổ cái, Trang giới thiệu, Đăng xuất)               -->
+  <!-- ===================================================================== -->
+  <div id="mobileMoreSheet" class="hidden fixed inset-0 z-50 bg-ink-900/40 flex items-end" onclick="if(event.target===this) toggleMobileMoreSheet()">
+    <div class="w-full bg-white rounded-t-3xl p-5 space-y-2 shadow-2xl fade-in">
+      <div class="w-10 h-1 bg-line rounded-full mx-auto mb-3"></div>
+      <button onclick="toggleMobileMoreSheet(); navigateTo('ledger')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-canvas text-sm font-semibold text-ink-900">
+        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-brand-700"></i><span>Sổ cái & KYC</span>
+      </button>
+      <button onclick="toggleMobileMoreSheet(); showLanding()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-canvas text-sm font-semibold text-ink-900">
+        <i data-lucide="globe" class="w-4 h-4 text-brand-700"></i><span>Trang giới thiệu</span>
+      </button>
+      <button onclick="toggleMobileMoreSheet(); logoutToLanding()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-red-50 text-sm font-semibold text-red-700">
+        <i data-lucide="log-out" class="w-4 h-4"></i><span>Đăng xuất</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GPS PERMISSION MODAL                                                  -->
+  <!-- ===================================================================== -->
+  <div id="geoModal" class="hidden fixed inset-0 z-50 bg-ink-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-line shadow-float w-full max-w-sm p-6 text-center fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="navigation" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-base font-bold text-ink-900">Cho phép truy cập vị trí hiện tại?</h3>
+      <p class="text-xs text-ink-600 mt-2 leading-relaxed">
+        PLASTCONNECT sử dụng tọa độ GPS để quét các vựa vệ tinh đã xác thực VNeID trong bán kính gần nhất.
+      </p>
+      <div class="mt-4 p-3 rounded-xl bg-canvas border border-line flex items-center justify-between text-left">
+        <div>
+          <p class="text-xs font-bold text-ink-900">Xưởng Gom A (Biên Hòa)</p>
+          <p class="font-mono text-[11px] text-ink-400">10.9465° N, 106.8235° E</p>
+        </div>
+        <span class="px-2 py-0.5 rounded bg-brand-50 text-brand-600 text-[10px] font-bold">GPS Sẵn sàng</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 mt-5">
+        <button onclick="handleGeo(false)" class="py-2.5 rounded-xl border border-line text-xs font-bold text-ink-600 hover:bg-canvas">Từ chối</button>
+        <button onclick="handleGeo(true)" class="py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">Cho phép</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PAYMENT QR & E-INVOICE MODAL                                          -->
+  <!-- ===================================================================== -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-ink-900/55 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div id="qrModalCard" class="bg-white rounded-2xl border border-line shadow-float w-full max-w-md max-h-[90vh] overflow-y-auto p-6 fade-in">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CREATE LISTING MODAL                                                  -->
+  <!-- ===================================================================== -->
+  <div id="listingModal" class="hidden fixed inset-0 z-50 bg-ink-900/55 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-line shadow-float w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-line">
+        <div>
+          <h3 class="text-base font-bold text-ink-900">Đăng tin nguồn hàng / Nhu cầu mua</h3>
+          <p class="text-xs text-ink-400 mt-0.5">Hiển thị ngay tới các đối tác đã xác thực trên PLASTCONNECT</p>
+        </div>
+        <button onclick="closeListingModal()" class="p-1.5 rounded-lg hover:bg-canvas text-ink-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="submitListing(event)" class="space-y-4 mt-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-ink-600 mb-1">Loại tin</label>
+            <select id="lstType" class="w-full px-3 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-brand-700">
+              <option value="sell">Nguồn hàng bán</option>
+              <option value="buy">Nhu cầu mua</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink-600 mb-1">Loại nhựa</label>
+            <select id="lstMaterial" class="w-full px-3 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-brand-700">
+              <option value="HDPE">HDPE</option>
+              <option value="PP">PP</option>
+              <option value="PET">PET</option>
+              <option value="HDPE/PP">HDPE / PP</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-ink-600 mb-1">Tiêu đề tin đăng</label>
+          <input id="lstTitle" type="text" required placeholder="VD: Cần bán 30 tấn HDPE xay sạch độ ẩm < 2%" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-brand-700" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-ink-600 mb-1">Sản lượng (Tấn)</label>
+            <input id="lstTons" type="number" min="1" value="25" required class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm font-mono focus:outline-none focus:border-brand-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink-600 mb-1">Giá dự kiến (VNĐ/tấn)</label>
+            <input id="lstPrice" type="number" min="1000000" step="100000" value="14500000" required class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm font-mono focus:outline-none focus:border-brand-700" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-ink-600 mb-1.5">Chọn ảnh thực tế minh họa (8 ảnh)</label>
+          <div id="lstPhotoPicker" class="grid grid-cols-4 gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-line">
+          <button type="button" onclick="closeListingModal()" class="px-4 py-2.5 rounded-xl border border-line text-xs font-bold text-ink-600">Hủy</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">Đăng tin ngay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PHOTO LIGHTBOX MODAL                                                  -->
+  <!-- ===================================================================== -->
+  <div id="photoLightbox" class="hidden fixed inset-0 z-[60] bg-ink-900/85 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="max-w-3xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl fade-in" onclick="event.stopPropagation()">
+      <div class="relative bg-ink-900 aspect-[16/10]">
+        <img id="lightboxImg" src="" alt="Ảnh thực tế" class="w-full h-full object-cover" />
+        <button onclick="closeLightbox()" class="absolute top-3 right-3 p-2 rounded-full bg-ink-900/70 text-white hover:bg-ink-900">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-4 flex items-center justify-between gap-3 text-xs">
+        <span id="lightboxCaption" class="font-bold text-ink-900"></span>
+        <span id="lightboxMeta" class="font-mono text-ink-400"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- API CONFIG & PING MODAL                                               -->
+  <!-- ===================================================================== -->
+  <div id="apiConfigModal" class="hidden fixed inset-0 z-[65] bg-ink-900/50 backdrop-blur-[1px] flex items-center justify-center p-4" onclick="if(event.target===this) closeApiConfigModal()">
+    <div class="bg-white rounded-2xl border border-line shadow-float w-full max-w-sm p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-ink-900">Cấu hình Backend FastAPI</h3>
+          <p class="text-xs text-ink-400 mt-0.5">Kiểm tra kết nối hoặc đổi địa chỉ API</p>
+        </div>
+        <button onclick="closeApiConfigModal()" class="p-1.5 rounded-lg hover:bg-canvas text-ink-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-ink-600 mb-1.5">Địa chỉ API_BASE</label>
+        <input id="apiBaseInput" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-line font-mono text-xs focus:outline-none focus:border-brand-700" placeholder="http://127.0.0.1:8000" />
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="pingBackend(true)" class="py-2.5 rounded-xl border border-line hover:bg-canvas text-xs font-bold text-ink-900">Ping lại ngay</button>
+        <button onclick="saveApiBase()" class="py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">Lưu & Kết nối</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST CONTAINER                                                       -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="pointer-events-none fixed top-20 right-4 z-[70] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)]"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // ==================== BACKEND FASTAPI CONFIGURATION ====================
+    let API_BASE = localStorage.getItem('pc_api_base') || 'http://127.0.0.1:8000';
+
+    async function apiFetch(path, options = {}) {
+      const token = localStorage.getItem('pc_access_token');
+      const headers = {
+        'Content-Type': 'application/json',
+        ...(options.headers || {})
+      };
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      const res = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        headers
+      });
+      let data = null;
+      try {
+        data = await res.json();
+      } catch (e) {
+        data = null;
+      }
+      return { ok: res.ok, status: res.status, data };
+    }
+
+    function updateBackendBadges() {
+      const online = state.backendOnline;
+      document.querySelectorAll('.api-status-dot').forEach(dot => {
+        dot.classList.toggle('bg-emerald-500', online);
+        dot.classList.toggle('bg-amber-500', !online);
+      });
+      document.querySelectorAll('.api-status-text').forEach(txt => {
+        txt.textContent = online ? 'API Live' : 'Demo Offline';
+      });
+    }
+
+    async function pingBackend(notify = false) {
+      try {
+        const res = await apiFetch('/ping', { method: 'GET' });
+        state.backendOnline = res.ok;
+      } catch (e) {
+        state.backendOnline = false;
+      }
+      updateBackendBadges();
+      if (state.view === 'app' && state.screen === 'profile') {
+        renderAppScreen();
+      }
+      if (notify) {
+        showToast(
+          state.backendOnline ? `Đã kết nối Backend (${API_BASE})` : `Chưa kết nối được ${API_BASE} — chế độ Demo`,
+          state.backendOnline ? 'success' : 'error'
+        );
+      }
+      return state.backendOnline;
+    }
+
+    function openApiConfigModal() {
+      const inp = document.getElementById('apiBaseInput');
+      if (inp) inp.value = API_BASE;
+      document.getElementById('apiConfigModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeApiConfigModal() {
+      document.getElementById('apiConfigModal').classList.add('hidden');
+    }
+
+    async function saveApiBase() {
+      const inp = document.getElementById('apiBaseInput');
+      const val = (inp ? inp.value.trim() : '').replace(/\/+$/, '');
+      if (!val) return showToast('Vui lòng nhập địa chỉ API hợp lệ', 'error');
+      API_BASE = val;
+      localStorage.setItem('pc_api_base', API_BASE);
+      closeApiConfigModal();
+      await pingBackend(true);
+    }
+
+    // Curated real high-res photography (Wikimedia Commons + Unsplash)
+    const PHOTOS = {
+      bales: 'https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=900&q=80',
+      sorted: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=80',
+      warehouse: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80',
+      industrial: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=900&q=80',
+      recycling: 'https://images.unsplash.com/photo-1595278069441-2cf29f8005a4?auto=format&fit=crop&w=900&q=80',
+      logistics: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80',
+      workshop: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80',
+      truck: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80',
+      petBales: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bales%20of%20PET%20bottles%20closeup.jpg?width=960',
+      petStacked: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bales%20of%20PET%20bottles%20stacked.jpg?width=960',
+      petYard: 'https://commons.wikimedia.org/wiki/Special:FilePath/PET-Flaschen-Recycling%20in%20Frauenfeld%20%282021%29.jpg?width=960',
+      petSorted: 'https://commons.wikimedia.org/wiki/Special:FilePath/Plastic%20bottles%20for%20recycling.jpg?width=960'
+    };
+
+    // Bilingual dictionary (Default VI)
+    const i18n = {
+      vi: {
+        landNavSolutions: 'Giải pháp',
+        landNavWorkflow: 'Quy trình',
+        landNavLegal: 'Pháp lý',
+        btnLogin: 'Đăng nhập',
+        btnRegisterFree: 'Đăng ký miễn phí',
+        heroPill: 'Nền tảng gom đơn & đối soát nhựa tái chế B2B',
+        heroTitle: 'Gom đủ sản lượng. Xoay vòng vốn nhanh. Minh bạch từng phiếu cân.',
+        heroDesc: 'Kết nối trực tiếp Nhà máy tái chế, Xưởng gom đầu mối và Vựa vệ tinh. Tách đơn theo công suất thực, khóa phiếu cân GPS 2 bên và thanh toán thẳng liên ngân hàng — không giữ tiền trung gian.',
+        heroCtaLogin: 'Đăng nhập vào hệ thống',
+        heroCtaDemo: 'Xem bản demo ngay',
+        heroNewUser: 'Chưa có tài khoản doanh nghiệp?',
+        heroRegisterLink: 'Đăng ký xác thực 3 bước →',
+        navHome: 'Tổng quan',
+        navMap: 'Bản đồ vựa',
+        navBatches: 'Lô hàng & QR',
+        navListings: 'Tin đăng của tôi',
+        navProfile: 'Hồ sơ & MST',
+        navLedger: 'Sổ cái & KYC',
+        btnQuickFindYard: 'Tìm vựa gần nhất'
+      },
+      en: {
+        landNavSolutions: 'Solutions',
+        landNavWorkflow: 'Workflow',
+        landNavLegal: 'Governance',
+        btnLogin: 'Sign In',
+        btnRegisterFree: 'Sign Up Free',
+        heroPill: 'B2B Plastic Consolidation & Reconciliation Platform',
+        heroTitle: 'Consolidate volume. Rotate capital faster. Verify every weighing slip.',
+        heroDesc: 'Directly connect Recycling Factories, Assembly Yards, and Satellite Depots. Split orders by capacity, lock 2-sided GPS weighing slips, and settle directly via bank-to-bank VietQR — zero custody.',
+        heroCtaLogin: 'Sign In to Workspace',
+        heroCtaDemo: 'Explore Live Demo',
+        heroNewUser: 'New business partner?',
+        heroRegisterLink: '3-Step Verified Registration →',
+        navHome: 'Dashboard',
+        navMap: 'Radius Map',
+        navBatches: 'Batches & QR',
+        navListings: 'My Listings',
+        navProfile: 'Profile & Tax ID',
+        navLedger: 'Ledger & KYC',
+        btnQuickFindYard: 'Find Nearest Yards'
+      }
+    };
+
+    // Global State
+    const state = {
+      lang: 'vi',
+      backendOnline: false,
+      apiTestResult: null,
+      view: 'landing', // 'landing' | 'auth' | 'app'
+      authMode: 'login', // 'login' | 'register'
+      authStep: 1, // 1 | 2 | 3
+      authForm: {
+        role: 'WORKSHOP',
+        name: 'Xưởng Gom Nhựa Minh Tâm',
+        phone: '0908123456',
+        email: 'minhtam.plastic@gmail.com',
+        taxId: '3603829104',
+        generatedOtp: '840416',
+        otpDigits: ['', '', '', '', '', ''],
+        countdown: 300
+      },
+      otpTimer: null,
+
+      // App Navigation
+      screen: 'home', // 'home' | 'map' | 'detail' | 'batches' | 'listings' | 'profile' | 'ledger'
+      batchFilter: 'all', // 'all' | 'pending' | 'paid'
+      selectedListingPhoto: PHOTOS.bales,
+
+      // User Profile
+      user: {
+        displayName: 'Xưởng Gom A — Biên Hòa',
+        role: 'WORKSHOP',
+        taxId: '3603829104',
+        province: 'Đồng Nai',
+        address: 'Lô C2, KCN Biên Hòa 2, Đồng Nai',
+        primaryPhone: '0908 123 456',
+        phones: ['0908 123 456', '0912 889 234'],
+        inviteCode: 'PC-A839',
+        plan: 'PRO'
+      },
+
+      // Operational Data
+      radiusKm: 20,
+      materialFilter: 'All',
+      selectedYardId: 'B1',
+      splitTonnage: 25,
+      collectedTons: 25,
+      factoryTargetTons: 100,
+
+      yards: [
+        {
+          id: 'B1',
+          code: 'Vựa B1',
+          name: 'Vựa Phế Liệu Minh Phát',
+          distanceKm: 2.4,
+          material: 'HDPE',
+          availableTons: 30,
+          maxTons: 40,
+          pricePerTonVnd: 14500000,
+          verifiedStatus: 2,
+          redFlags: 0,
+          dispatchDate: '16/11/2026',
+          bankName: 'Vietcombank (VCB)',
+          accountNo: '1029384756',
+          taxId: '3603829104',
+          gps: '10.9512° N, 106.8290° E',
+          mapX: 165,
+          mapY: 112,
+          thumb: PHOTOS.bales,
+          photos: [
+            { url: PHOTOS.bales, label: 'Kiện HDPE ép sạch #1', time: '09:41 • 15/11' },
+            { url: PHOTOS.petBales, label: 'Bãi kiện ép chuẩn #2', time: '09:42 • 15/11' },
+            { url: PHOTOS.truck, label: 'Xe tải nhận hàng #3', time: '09:43 • 15/11' },
+            { url: PHOTOS.warehouse, label: 'Khu vực cân xuất #4', time: '09:44 • 15/11' }
+          ]
+        },
+        {
+          id: 'B2',
+          code: 'Vựa B2',
+          name: 'Cơ Sở Tái Chế Hòa Bình',
+          distanceKm: 4.8,
+          material: 'HDPE',
+          availableTons: 25,
+          maxTons: 35,
+          pricePerTonVnd: 14200000,
+          verifiedStatus: 2,
+          redFlags: 0,
+          dispatchDate: '17/11/2026',
+          bankName: 'Techcombank (TCB)',
+          accountNo: '19034829102',
+          taxId: '3603948122',
+          gps: '10.9310° N, 106.8415° E',
+          mapX: 252,
+          mapY: 185,
+          thumb: PHOTOS.sorted,
+          photos: [
+            { url: PHOTOS.sorted, label: 'HDPE xay mảnh #1', time: '08:15 • 15/11' },
+            { url: PHOTOS.industrial, label: 'Dây chuyền rửa #2', time: '08:18 • 15/11' },
+            { url: PHOTOS.petSorted, label: 'Khu phân loại đầu vào #3', time: '08:19 • 15/11' },
+            { url: PHOTOS.logistics, label: 'Kho thành phẩm #4', time: '08:20 • 15/11' }
+          ]
+        },
+        {
+          id: 'B3',
+          code: 'Vựa B3',
+          name: 'Điểm Thu Gom Thành Công',
+          distanceKm: 11.5,
+          material: 'PP',
+          availableTons: 40,
+          maxTons: 50,
+          pricePerTonVnd: 12800000,
+          verifiedStatus: 1,
+          redFlags: 1,
+          dispatchDate: '19/11/2026',
+          bankName: 'BIDV',
+          accountNo: '650100029384',
+          taxId: '3603112098',
+          gps: '10.9120° N, 106.7920° E',
+          mapX: 108,
+          mapY: 222,
+          thumb: PHOTOS.recycling,
+          photos: [
+            { url: PHOTOS.recycling, label: 'Nhựa PP thô #1', time: '14:10 • 14/11' },
+            { url: PHOTOS.petStacked, label: 'Kiện hàng lưu kho #2', time: '14:12 • 14/11' },
+            { url: PHOTOS.truck, label: 'Bãi bốc xếp xe tải #3', time: '14:14 • 14/11' },
+            { url: PHOTOS.warehouse, label: 'Bãi tập kết #4', time: '14:15 • 14/11' }
+          ]
+        },
+        {
+          id: 'B4',
+          code: 'Vựa B4',
+          name: 'Tổng Kho Nhựa Đồng Nai',
+          distanceKm: 18.0,
+          material: 'HDPE/PP',
+          availableTons: 50,
+          maxTons: 60,
+          pricePerTonVnd: 14800000,
+          verifiedStatus: 2,
+          redFlags: 0,
+          dispatchDate: '18/11/2026',
+          bankName: 'ACB',
+          accountNo: '88291039',
+          taxId: '3603774910',
+          gps: '10.9850° N, 106.8680° E',
+          mapX: 294,
+          mapY: 88,
+          thumb: PHOTOS.warehouse,
+          photos: [
+            { url: PHOTOS.warehouse, label: 'Tổng kho lưu trữ #1', time: '11:05 • 15/11' },
+            { url: PHOTOS.petYard, label: 'Bãi kiện ngoài trời #2', time: '11:08 • 15/11' },
+            { url: PHOTOS.workshop, label: 'Khu vực ép kiện #3', time: '11:10 • 15/11' },
+            { url: PHOTOS.industrial, label: 'Khu bốc xếp xe tải #4', time: '11:12 • 15/11' }
+          ]
+        }
+      ],
+
+      batches: [
+        {
+          id: 'BATCH-HDPE-01',
+          yardId: 'B1',
+          yardName: 'Vựa Phế Liệu Minh Phát',
+          thumb: PHOTOS.bales,
+          material: 'HDPE',
+          tons: 25,
+          amountVnd: 362500000,
+          status: 'paid',
+          alertTag: '50%',
+          createdAt: '10/11/2026 14:20',
+          invoiceSerial: '1C26TAA-000184',
+          taxId: '3603829104',
+          bankName: 'Vietcombank (VCB)',
+          accountNo: '1029384756'
+        },
+        {
+          id: 'BATCH-HDPE-02',
+          yardId: 'B2',
+          yardName: 'Cơ Sở Tái Chế Hòa Bình',
+          thumb: PHOTOS.sorted,
+          material: 'HDPE',
+          tons: 25,
+          amountVnd: 355000000,
+          status: 'pending',
+          alertTag: '80%',
+          createdAt: '15/11/2026 09:45',
+          invoiceSerial: '1C26TAA-000189',
+          taxId: '3603948122',
+          bankName: 'Techcombank (TCB)',
+          accountNo: '19034829102'
+        }
+      ],
+
+      listings: [
+        {
+          id: 'LST-01',
+          type: 'sell',
+          title: 'Bán 30 tấn HDPE xay sạch (độ ẩm < 2%, ép kiện chuẩn)',
+          material: 'HDPE',
+          tons: 30,
+          priceVnd: 14500000,
+          province: 'Đồng Nai',
+          thumb: PHOTOS.bales,
+          createdAt: '14/11/2026'
+        },
+        {
+          id: 'LST-02',
+          type: 'buy',
+          title: 'Cần mua gom 50 tấn nhựa PP mảnh cho kỳ giao Đợt 2',
+          material: 'PP',
+          tons: 50,
+          priceVnd: 13200000,
+          province: 'Bình Dương',
+          thumb: PHOTOS.sorted,
+          createdAt: '15/11/2026'
+        }
+      ],
+
+      notifications: [
+        {
+          id: 'N1',
+          type: 'order',
+          title: 'Mở kỳ gom mới #ORD-100 từ Nhà máy VinaPolymer',
+          desc: 'Tổng sản lượng 100 tấn HDPE/PP. Đã mở đăng ký chia 3 đợt giao gối đầu.',
+          time: '10 phút trước',
+          read: false
+        },
+        {
+          id: 'N2',
+          type: 'payment',
+          title: 'Tiền vào qua SePay: +362.500.000 ₫',
+          desc: 'Tự động khớp đối soát 4-way cho lô #BATCH-HDPE-01 và đã phát hành HĐĐT.',
+          time: '1 giờ trước',
+          read: false
+        },
+        {
+          id: 'N3',
+          type: 'deadline',
+          title: 'Cảnh báo hạn giao 80% — Lô #BATCH-HDPE-02',
+          desc: 'Vựa Hòa Bình đã xác nhận phiếu cân 25 tấn. Vui lòng quét VietQR thanh toán.',
+          time: '3 giờ trước',
+          read: false
+        },
+        {
+          id: 'N4',
+          type: 'kcs',
+          title: 'Cập nhật kết quả KCS chất lượng từ Nhà máy',
+          desc: 'Đợt giao #1 đạt chuẩn độ ẩm 1.8%, không bị trừ tỷ lệ hao hụt.',
+          time: 'Hôm qua',
+          read: true
+        }
+      ]
+    };
+
+    // ==================== HELPERS ====================
+    function formatVND(amount) {
+      return new Intl.NumberFormat('vi-VN').format(amount) + ' ₫';
+    }
+
+    function getRoleLabel(role) {
+      return { FACTORY: 'Nhà máy tái chế', WORKSHOP: 'Xưởng gom đầu mối', DEPOT: 'Vựa vệ tinh / CTV' }[role] || role;
+    }
+
+    function getInitials(name) {
+      if (!name) return 'PC';
+      const parts = name.trim().split(/\s+/);
+      return parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const cls = type === 'error'
+        ? 'bg-red-700 text-white'
+        : 'bg-ink-900 text-white';
+      el.className = `pointer-events-auto ${cls} px-4 py-3 rounded-xl shadow-float text-xs font-semibold flex items-center gap-2.5 fade-in`;
+      el.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0 ${type === 'error' ? 'text-red-200' : 'text-emerald-400'}"></i><span>${message}</span>`;
+      container.appendChild(el);
+      lucide.createIcons();
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    function copyText(text, msg) {
+      const input = document.createElement('input');
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('Không thể sao chép', 'error');
+      }
+      document.body.removeChild(input);
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'vi' ? 'en' : 'vi';
+      document.querySelectorAll('.lang-toggle-label').forEach(el => {
+        el.textContent = state.lang === 'vi' ? 'VI | EN' : 'EN | VI';
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[state.lang][key]) el.textContent = i18n[state.lang][key];
+      });
+      showToast(state.lang === 'vi' ? 'Đã chuyển sang Tiếng Việt' : 'Switched to English');
+    }
+
+    // ==================== VIEW SWITCHING ====================
+    function switchTopView(viewName) {
+      state.view = viewName;
+      document.getElementById('landingView').classList.toggle('hidden', viewName !== 'landing');
+      document.getElementById('authView').classList.toggle('hidden', viewName !== 'auth');
+      document.getElementById('appView').classList.toggle('hidden', viewName !== 'app');
+      window.scrollTo({ top: 0 });
+      lucide.createIcons();
+    }
+
+    function showLanding() {
+      clearInterval(state.otpTimer);
+      switchTopView('landing');
+    }
+
+    function toggleLandingMobileMenu() {
+      document.getElementById('landingMobileMenu').classList.toggle('hidden');
+    }
+
+    function enterDemoApp() {
+      clearInterval(state.otpTimer);
+      switchTopView('app');
+      syncAppChrome();
+      navigateTo('home');
+      showToast('Đã vào bảng điều hành Demo — Xưởng Gom A');
+    }
+
+    function logoutToLanding() {
+      localStorage.removeItem('pc_access_token');
+      state.apiTestResult = null;
+      showLanding();
+      showToast('Đã đăng xuất khỏi hệ thống');
+    }
+
+    // ==================== AUTH FLOW (QUICK LOGIN & 3-STEP REGISTER) ====================
+    function openAuthView(mode = 'login', presetRole = null) {
+      state.authMode = mode;
+      state.authStep = 1;
+      if (presetRole) state.authForm.role = presetRole;
+      state.authForm.generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      state.authForm.otpDigits = ['', '', '', '', '', ''];
+      switchTopView('auth');
+      renderAuthCard();
+    }
+
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      state.authStep = 1;
+      clearInterval(state.otpTimer);
+      renderAuthCard();
+    }
+
+    function setAuthRole(role) {
+      state.authForm.role = role;
+      renderAuthCard();
+    }
+
+    function quickFillTaxAuth() {
+      const nameEl = document.getElementById('regName');
+      const taxEl = document.getElementById('regTax');
+      if (taxEl) taxEl.value = '3603829104';
+      if (nameEl) nameEl.value = 'Công ty TNHH Tái Chế Nhựa Minh Tâm';
+      state.authForm.taxId = '3603829104';
+      state.authForm.name = 'Công ty TNHH Tái Chế Nhựa Minh Tâm';
+      showToast('Đã tự động điền thông tin từ MST 3603829104');
+    }
+
+    function startOtpTimer() {
+      clearInterval(state.otpTimer);
+      state.authForm.countdown = 300;
+      state.otpTimer = setInterval(() => {
+        if (state.authForm.countdown > 0) {
+          state.authForm.countdown--;
+          const el = document.getElementById('otpTimerEl');
+          if (el) {
+            const m = String(Math.floor(state.authForm.countdown / 60)).padStart(2, '0');
+            const s = String(state.authForm.countdown % 60).padStart(2, '0');
+            el.textContent = `${m}:${s}`;
+          }
+        } else {
+          clearInterval(state.otpTimer);
+        }
+      }, 1000);
+    }
+
+    async function goAuthStep(step) {
+      if (step === 3) {
+        const nameEl = document.getElementById('regName');
+        const phoneEl = document.getElementById('regPhone');
+        const emailEl = document.getElementById('regEmail');
+        const taxEl = document.getElementById('regTax');
+        if (nameEl && nameEl.value.trim()) state.authForm.name = nameEl.value.trim();
+        if (phoneEl && phoneEl.value.trim()) state.authForm.phone = phoneEl.value.trim();
+        if (emailEl && emailEl.value.trim()) state.authForm.email = emailEl.value.trim();
+        if (taxEl) state.authForm.taxId = taxEl.value.trim();
+
+        state.authForm.otpDigits = ['', '', '', '', '', ''];
+        try {
+          const res = await apiFetch('/auth/send-otp', {
+            method: 'POST',
+            body: JSON.stringify({ phone: state.authForm.phone })
+          });
+          if (res.ok && res.data && res.data.demo_otp) {
+            state.backendOnline = true;
+            updateBackendBadges();
+            state.authForm.generatedOtp = String(res.data.demo_otp);
+            showToast('Đã gửi OTP từ Backend FastAPI');
+          } else {
+            throw new Error('Backend error');
+          }
+        } catch (e) {
+          state.backendOnline = false;
+          updateBackendBadges();
+          state.authForm.generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+          showToast('Chưa bật Backend (127.0.0.1:8000) — đang dùng OTP chế độ Demo', 'error');
+        }
+        startOtpTimer();
+      } else {
+        clearInterval(state.otpTimer);
+      }
+      state.authStep = step;
+      renderAuthCard();
+    }
+
+    async function startQuickLoginOtp() {
+      const contactEl = document.getElementById('loginContact');
+      if (contactEl && contactEl.value.trim()) state.authForm.phone = contactEl.value.trim();
+      state.authForm.otpDigits = ['', '', '', '', '', ''];
+      try {
+        const res = await apiFetch('/auth/send-otp', {
+          method: 'POST',
+          body: JSON.stringify({ phone: state.authForm.phone })
+        });
+        if (res.ok && res.data && res.data.demo_otp) {
+          state.backendOnline = true;
+          updateBackendBadges();
+          state.authForm.generatedOtp = String(res.data.demo_otp);
+          showToast('Đã gửi OTP từ Backend FastAPI');
+        } else {
+          throw new Error('Backend error');
+        }
+      } catch (e) {
+        state.backendOnline = false;
+        updateBackendBadges();
+        state.authForm.generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+        showToast('Chưa bật Backend (127.0.0.1:8000) — đang dùng OTP chế độ Demo', 'error');
+      }
+      state.authStep = 3;
+      startOtpTimer();
+      renderAuthCard();
+    }
+
+    function handleOtpInput(idx, el) {
+      el.value = el.value.replace(/\D/g, '').slice(-1);
+      state.authForm.otpDigits[idx] = el.value;
+      if (el.value && idx < 5) {
+        const next = document.getElementById(`otp-${idx + 1}`);
+        if (next) next.focus();
+      }
+    }
+
+    function handleOtpKey(idx, e) {
+      if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+        const prev = document.getElementById(`otp-${idx - 1}`);
+        if (prev) { prev.focus(); prev.value = ''; state.authForm.otpDigits[idx - 1] = ''; }
+      }
+    }
+
+    function autoFillAndEnter() {
+      const code = state.authForm.generatedOtp;
+      state.authForm.otpDigits = code.split('');
+      for (let i = 0; i < 6; i++) {
+        const box = document.getElementById(`otp-${i}`);
+        if (box) box.value = code[i];
+      }
+      setTimeout(() => completeAuthLogin(), 220);
+    }
+
+    async function completeAuthLogin() {
+      const entered = state.authForm.otpDigits.join('');
+      if (entered.length < 6) {
+        showToast('Vui lòng nhập đủ 6 chữ số OTP', 'error');
+        return;
+      }
+
+      // Thử xác thực thật với FastAPI trước
+      try {
+        const res = await apiFetch('/auth/verify-otp', {
+          method: 'POST',
+          body: JSON.stringify({
+            phone: state.authForm.phone,
+            code: entered,
+            role: state.authForm.role,
+            name: state.authForm.name
+          })
+        });
+
+        if (res.ok && res.data && res.data.access_token) {
+          state.backendOnline = true;
+          updateBackendBadges();
+          localStorage.setItem('pc_access_token', res.data.access_token);
+          if (res.data.user) {
+            state.user.displayName = res.data.user.name || state.authForm.name || res.data.user.phone;
+            state.user.role = res.data.user.role || state.authForm.role;
+            state.user.primaryPhone = res.data.user.phone || state.authForm.phone;
+            state.user.plan = res.data.user.plan_type || 'FREE';
+            if (state.user.primaryPhone && !state.user.phones.includes(state.user.primaryPhone)) {
+              state.user.phones.unshift(state.user.primaryPhone);
+            }
+          }
+          clearInterval(state.otpTimer);
+          switchTopView('app');
+          syncAppChrome();
+          navigateTo('home');
+          showToast('Đăng nhập thành công qua FastAPI JWT!');
+          return;
+        }
+
+        // Lỗi nghiệp vụ từ FastAPI (400/401/422) -> báo lỗi và chặn vào app
+        if (res.status === 400 || res.status === 401 || res.status === 422) {
+          const msg = (res.data && res.data.detail)
+            ? (typeof res.data.detail === 'string' ? res.data.detail : JSON.stringify(res.data.detail))
+            : 'Mã OTP không đúng hoặc đã hết hạn';
+          showToast(msg, 'error');
+          return;
+        }
+      } catch (e) {
+        // Không kết nối được Backend -> fallback chế độ Demo
+        state.backendOnline = false;
+        updateBackendBadges();
+      }
+
+      // Fallback xác thực Demo offline
+      if (entered !== state.authForm.generatedOtp) {
+        showToast(`Mã OTP chưa đúng (Mã mẫu: ${state.authForm.generatedOtp})`, 'error');
+        return;
+      }
+      clearInterval(state.otpTimer);
+      if (state.authMode === 'register') {
+        state.user.displayName = state.authForm.name;
+        state.user.role = state.authForm.role;
+        if (state.authForm.taxId) state.user.taxId = state.authForm.taxId;
+        if (state.authForm.phone) {
+          state.user.primaryPhone = state.authForm.phone;
+          if (!state.user.phones.includes(state.authForm.phone)) state.user.phones.unshift(state.authForm.phone);
+        }
+      }
+      switchTopView('app');
+      syncAppChrome();
+      navigateTo('home');
+      showToast(`Xác thực thành công (Demo)! Chào mừng ${state.user.displayName}`);
+    }
+
+    function renderAuthCard() {
+      const container = document.getElementById('authCardContainer');
+      const isReg = state.authMode === 'register';
+      const step = state.authStep;
+
+      const tabsHTML = `
+        <div class="grid grid-cols-2 p-1 rounded-xl bg-canvas border border-line mb-6">
+          <button onclick="setAuthMode('login')" class="py-2 rounded-lg text-xs font-bold transition ${!isReg ? 'bg-white text-ink-900 shadow-xs' : 'text-ink-600 hover:text-ink-900'}">Đăng nhập</button>
+          <button onclick="setAuthMode('register')" class="py-2 rounded-lg text-xs font-bold transition ${isReg ? 'bg-white text-ink-900 shadow-xs' : 'text-ink-600 hover:text-ink-900'}">Đăng ký mới (3 bước)</button>
+        </div>
+      `;
+
+      let bodyHTML = '';
+
+      if (step === 3) {
+        bodyHTML = `
+          <div class="space-y-5 fade-in">
+            <div class="text-center">
+              <h2 class="text-xl font-extrabold text-ink-900">Xác thực mã OTP</h2>
+              <p class="text-xs text-ink-600 mt-1.5">Nhập 6 chữ số đã gửi tới <strong class="text-ink-900">${state.authForm.phone}</strong></p>
+              <p class="text-[11px] text-ink-400 mt-1">Hiệu lực còn lại: <span id="otpTimerEl" class="font-mono font-bold text-brand-700">05:00</span></p>
+            </div>
+
+            <div class="flex items-center justify-center gap-2">
+              ${[0,1,2,3,4,5].map(i => `
+                <input id="otp-${i}" type="text" inputmode="numeric" maxlength="1"
+                  value="${state.authForm.otpDigits[i] || ''}"
+                  oninput="handleOtpInput(${i}, this)" onkeydown="handleOtpKey(${i}, event)"
+                  class="w-11 h-12 text-center font-mono text-lg font-bold rounded-xl border border-line focus:border-brand-700 focus:ring-2 focus:ring-brand-100 focus:outline-none" />
+              `).join('')}
+            </div>
+
+            <button onclick="completeAuthLogin()" class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition">
+              Xác nhận & Vào hệ thống
+            </button>
+
+            <div class="p-4 rounded-2xl bg-canvas border border-line space-y-2.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold text-ink-900 flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-brand-700"></i> Hộp thư SMS / Email mô phỏng</span>
+                <span class="text-brand-600 font-semibold">Vừa xong</span>
+              </div>
+              <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-line">
+                <span class="text-xs text-ink-600">Mã xác thực PLASTCONNECT:</span>
+                <span class="font-mono text-base font-extrabold tracking-widest text-brand-700">${state.authForm.generatedOtp}</span>
+              </div>
+              <button onclick="autoFillAndEnter()" class="w-full py-2 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-xs transition flex items-center justify-center gap-1.5">
+                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                <span>Tự động điền mã & Vào hệ thống</span>
+              </button>
+            </div>
+
+            <button onclick="goAuthStep(${isReg ? 2 : 1})" class="w-full text-center text-xs font-semibold text-ink-400 hover:text-ink-900">← Quay lại</button>
+          </div>
+        `;
+      } else if (!isReg) {
+        bodyHTML = `
+          <div class="space-y-4 fade-in">
+            <div>
+              <h2 class="text-xl font-extrabold text-ink-900">Đăng nhập tài khoản</h2>
+              <p class="text-xs text-ink-600 mt-1">Đăng nhập nhanh bằng Số điện thoại hoặc Email đã xác thực.</p>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink-600 mb-1.5">Số điện thoại hoặc Email</label>
+              <input id="loginContact" type="text" value="${state.authForm.phone}" class="w-full px-3.5 py-3 rounded-xl border border-line text-sm focus:outline-none focus:border-brand-700" placeholder="0908123456" />
+            </div>
+            <button onclick="startQuickLoginOtp()" class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition">
+              Nhận mã OTP đăng nhập
+            </button>
+          </div>
+        `;
+      } else if (step === 1) {
+        const roles = [
+          { id: 'FACTORY', icon: 'factory', title: 'Nhà máy tái chế', desc: 'Mở kỳ gom lớn, nhập KCS & nhận HĐĐT' },
+          { id: 'WORKSHOP', icon: 'warehouse', title: 'Xưởng gom đầu mối', desc: 'Tách đơn xoay vòng vốn & quét vựa GPS' },
+          { id: 'DEPOT', icon: 'truck', title: 'Vựa vệ tinh / CTV', desc: 'Đăng nguồn hàng & nhận tiền VietQR' }
+        ];
+        bodyHTML = `
+          <div class="space-y-4 fade-in">
+            <div class="flex items-center justify-between text-xs font-bold text-brand-700">
+              <span>Bước 1/3: Chọn vai trò</span>
+              <span class="font-mono text-ink-400">01 — 02 — 03</span>
+            </div>
+            <div class="space-y-2.5">
+              ${roles.map(r => {
+                const active = state.authForm.role === r.id;
+                return `
+                  <button onclick="setAuthRole('${r.id}')" class="w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3.5 ${active ? 'border-brand-700 bg-brand-50/70' : 'border-line hover:border-brand-600/40 bg-white'}">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${active ? 'bg-brand-700 text-white' : 'bg-canvas text-ink-600'}">
+                      <i data-lucide="${r.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-ink-900">${r.title}</div>
+                      <div class="text-xs text-ink-600">${r.desc}</div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <button onclick="goAuthStep(2)" class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition">
+              Tiếp tục →
+            </button>
+          </div>
+        `;
+      } else {
+        bodyHTML = `
+          <div class="space-y-3.5 fade-in">
+            <div class="flex items-center justify-between text-xs font-bold text-brand-700">
+              <span>Bước 2/3: Thông tin đơn vị</span>
+              <span class="text-ink-400">${getRoleLabel(state.authForm.role)}</span>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink-600 mb-1">Tên đơn vị / Họ tên</label>
+              <input id="regName" type="text" value="${state.authForm.name}" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-brand-700" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-ink-600 mb-1">Số điện thoại</label>
+                <input id="regPhone" type="text" value="${state.authForm.phone}" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm font-mono focus:outline-none focus:border-brand-700" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-ink-600 mb-1">Email</label>
+                <input id="regEmail" type="email" value="${state.authForm.email}" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-brand-700" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink-600 mb-1">Mã số thuế (Không bắt buộc)</label>
+              <div class="flex gap-2">
+                <input id="regTax" type="text" value="${state.authForm.taxId}" class="flex-1 px-3.5 py-2.5 rounded-xl border border-line text-sm font-mono focus:outline-none focus:border-brand-700" />
+                <button type="button" onclick="quickFillTaxAuth()" class="px-3 py-2 rounded-xl bg-brand-50 text-brand-700 text-xs font-bold hover:bg-brand-100 shrink-0">Tra MST</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 pt-2">
+              <button onclick="goAuthStep(1)" class="py-3 rounded-xl border border-line text-xs font-bold text-ink-600">Quay lại</button>
+              <button onclick="goAuthStep(3)" class="col-span-2 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold">Gửi mã OTP</button>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="w-full max-w-md bg-white rounded-3xl border border-line shadow-card p-6 sm:p-8">
+          ${tabsHTML}
+          ${bodyHTML}
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ==================== APP CHROME & NAVIGATION ====================
+    function syncAppChrome() {
+      document.getElementById('sideAvatar').textContent = getInitials(state.user.displayName);
+      document.getElementById('sideUserName').textContent = state.user.displayName;
+
+      const pendingCount = state.batches.filter(b => b.status === 'pending').length;
+      ['sideBatchBadge', 'mobBatchBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = pendingCount; el.style.display = pendingCount > 0 ? 'flex' : 'none'; }
+      });
+
+      const unreadNotifs = state.notifications.filter(n => !n.read).length;
+      const topBadge = document.getElementById('topNotifBadge');
+      if (topBadge) { topBadge.textContent = unreadNotifs; topBadge.style.display = unreadNotifs > 0 ? 'flex' : 'none'; }
+    }
+
+    function navigateTo(screen) {
+      state.screen = screen;
+      const titles = {
+        home: 'Tổng quan vận hành',
+        map: 'Bản đồ vựa vệ tinh',
+        detail: 'Chi tiết vựa & Tách đơn',
+        batches: 'Lô hàng & Thanh toán VietQR',
+        listings: 'Tin đăng của tôi',
+        profile: 'Hồ sơ đơn vị & MST',
+        ledger: 'Sổ cái đối soát & KYC'
+      };
+      document.getElementById('topBarTitle').textContent = titles[screen] || 'PLASTCONNECT';
+
+      const activeKey = screen === 'detail' ? 'map' : screen;
+      ['home', 'map', 'batches', 'listings', 'profile', 'ledger'].forEach(k => {
+        const el = document.getElementById(`side-${k}`);
+        if (!el) return;
+        if (k === activeKey) {
+          el.classList.add('bg-brand-50', 'text-brand-700', 'font-bold');
+          el.classList.remove('text-ink-600', 'hover:bg-canvas');
+        } else {
+          el.classList.remove('bg-brand-50', 'text-brand-700', 'font-bold');
+          el.classList.add('text-ink-600', 'hover:bg-canvas');
+        }
+      });
+
+      ['home', 'map', 'batches', 'listings', 'profile'].forEach(k => {
+        const el = document.getElementById(`mob-${k}`);
+        if (!el) return;
+        if (k === activeKey) {
+          el.classList.add('text-brand-700', 'bg-brand-50');
+          el.classList.remove('text-ink-400');
+        } else {
+          el.classList.remove('text-brand-700', 'bg-brand-50');
+          el.classList.add('text-ink-400');
+        }
+      });
+
+      renderAppScreen();
+      syncAppChrome();
+      window.scrollTo({ top: 0 });
+    }
+
+    function renderAppScreen() {
+      const el = document.getElementById('appMainContent');
+      switch (state.screen) {
+        case 'home': el.innerHTML = renderHome(); break;
+        case 'map': el.innerHTML = renderMap(); break;
+        case 'detail': el.innerHTML = renderYardDetail(); break;
+        case 'batches': el.innerHTML = renderBatches(); break;
+        case 'listings': el.innerHTML = renderListings(); break;
+        case 'profile': el.innerHTML = renderProfile(); break;
+        case 'ledger': el.innerHTML = renderLedger(); break;
+      }
+      lucide.createIcons();
+    }
+
+    // ==================== SCREEN 1: HOME DASHBOARD ====================
+    function renderHome() {
+      const pct = Math.min(100, Math.round((state.collectedTons / state.factoryTargetTons) * 100));
+      const pendingCount = state.batches.filter(b => b.status === 'pending').length;
+
+      return `
+        <div class="space-y-6 fade-in">
+          <!-- Welcome Row -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-ink-900">Xin chào, ${state.user.displayName}</h1>
+              <p class="text-xs sm:text-sm text-ink-600 mt-0.5">Theo dõi tiến độ kỳ gom #ORD-100 và dòng tiền xoay vòng trực tiếp.</p>
+            </div>
+            <button onclick="openGeoModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm shadow-xs transition">
+              <i data-lucide="radar" class="w-4 h-4"></i>
+              <span>Quét vựa gần nhất</span>
+            </button>
+          </div>
+
+          <!-- 3-Column KPI Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-line shadow-card">
+              <div class="text-xs font-medium text-ink-400">Sản lượng đã gom & trả tiền</div>
+              <div class="font-mono text-2xl font-bold text-brand-700 mt-1.5">${state.collectedTons} / ${state.factoryTargetTons} <span class="text-sm font-sans font-semibold text-ink-600">tấn</span></div>
+              <div class="text-xs text-brand-600 font-semibold mt-1">Đạt ${pct}% mục tiêu đơn nhà máy</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-line shadow-card">
+              <div class="text-xs font-medium text-ink-400">Công suất Xưởng A</div>
+              <div class="font-mono text-2xl font-bold text-ink-900 mt-1.5">50 <span class="text-sm font-sans font-semibold text-ink-600">tấn / chu kỳ</span></div>
+              <div class="text-xs text-ink-400 mt-1">Tối ưu tách lô xoay vòng vốn</div>
+            </div>
+            <div onclick="navigateTo('batches')" class="cursor-pointer bg-white rounded-2xl p-5 border border-line hover:border-brand-700 shadow-card transition">
+              <div class="text-xs font-medium text-ink-400">Lô chờ thanh toán VietQR</div>
+              <div class="font-mono text-2xl font-bold ${pendingCount > 0 ? 'text-red-700' : 'text-brand-700'} mt-1.5">${pendingCount} <span class="text-sm font-sans font-semibold text-ink-600">lô hàng</span></div>
+              <div class="text-xs text-brand-700 font-semibold mt-1">Xem danh sách lô →</div>
+            </div>
+          </div>
+
+          <!-- Active Factory Order #ORD-100 (With Real Banner Photo) & 3-Stage Capital Rotation -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-line shadow-card overflow-hidden">
+              <div class="relative h-32 bg-brand-900 overflow-hidden">
+                <img src="${PHOTOS.industrial}" alt="Nhà máy VinaPolymer Green" class="w-full h-full object-cover opacity-55" onerror="this.style.display='none'" />
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-900/95 via-brand-800/75 to-transparent"></div>
+                <div class="relative z-10 p-5 h-full flex flex-col justify-between text-white">
+                  <div class="flex items-center justify-between flex-wrap gap-2">
+                    <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-md bg-white/15 border border-white/20">#ORD-100 • ĐANG CHẠY</span>
+                    <span class="text-xs font-medium text-brand-100 flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> Hạn chót: 22/11/2026</span>
+                  </div>
+                  <div>
+                    <h2 class="text-lg font-extrabold leading-tight">100 Tấn Nhựa HDPE / PP Xay Sạch</h2>
+                    <p class="text-xs text-brand-100/90 mt-0.5">Nhà máy đặt hàng: <strong>VinaPolymer Green</strong></p>
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1.5">
+                    <span class="text-ink-600">Tiến độ lũy kế</span>
+                    <span class="font-mono text-brand-700">${pct}%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-canvas rounded-full overflow-hidden border border-line">
+                    <div class="h-full bg-brand-700 rounded-full transition-all duration-500" style="width:${pct}%"></div>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 flex items-start gap-2.5 text-xs text-amber-900">
+                  <i data-lucide="bell-ring" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+                  <div>
+                    <strong>Cảnh báo mốc 50%:</strong> Đã gom ${state.collectedTons} tấn. Kết nối thêm vựa gần nhất để hoàn tất Đợt 1 và giải ngân xoay vòng vốn Đợt 2.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3-Stage Timeline -->
+            <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-line shadow-card space-y-3.5">
+              <h3 class="text-sm font-bold text-ink-900 flex items-center gap-2">
+                <i data-lucide="refresh-cw" class="w-4 h-4 text-brand-700"></i>
+                <span>Lộ trình xoay vòng vốn (3 đợt)</span>
+              </h3>
+              <div class="space-y-2.5">
+                ${[
+                  { num: 1, title: 'Đợt 1 (10/11)', desc: '50 tấn • Giải ngân vốn đầu', done: state.collectedTons >= 50 },
+                  { num: 2, title: 'Đợt 2 (18/11)', desc: '25 tấn • Đạt mốc 75 tấn', done: state.collectedTons >= 75 },
+                  { num: 3, title: 'Đợt 3 (22/11)', desc: '25 tấn • Tất toán đơn 100 tấn', done: state.collectedTons >= 100 }
+                ].map(m => `
+                  <div class="flex items-center justify-between p-3 rounded-xl border ${m.done ? 'bg-brand-50/70 border-brand-100' : 'bg-canvas border-line'}">
+                    <div class="flex items-center gap-3">
+                      <div class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center ${m.done ? 'bg-brand-700 text-white' : 'bg-white border border-line text-ink-600'}">
+                        ${m.done ? '✓' : m.num}
+                      </div>
+                      <div>
+                        <div class="text-xs font-bold text-ink-900">${m.title}</div>
+                        <div class="text-[11px] text-ink-600">${m.desc}</div>
+                      </div>
+                    </div>
+                    <span class="text-[11px] font-bold ${m.done ? 'text-brand-600' : 'text-ink-400'}">${m.done ? 'Hoàn tất' : 'Đang mở'}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Batches Quick List -->
+          <div class="bg-white rounded-2xl border border-line shadow-card overflow-hidden">
+            <div class="px-6 py-4 border-b border-line flex items-center justify-between">
+              <h3 class="text-sm font-bold text-ink-900">Lô hàng gần đây</h3>
+              <button onclick="navigateTo('batches')" class="text-xs font-bold text-brand-700 hover:underline">Xem tất cả →</button>
+            </div>
+            <div class="divide-y divide-line">
+              ${state.batches.slice(0, 3).map(b => `
+                <div class="px-6 py-3.5 flex items-center justify-between gap-4 hover:bg-canvas/60 transition">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="${b.thumb}" alt="" class="w-10 h-10 rounded-lg object-cover border border-line shrink-0" />
+                    <div class="min-w-0">
+                      <div class="font-mono text-xs font-bold text-ink-900">#${b.id}</div>
+                      <div class="text-xs text-ink-600 truncate">${b.yardName} • ${b.tons} tấn ${b.material}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 shrink-0">
+                    <span class="font-mono text-xs font-bold text-ink-900 hidden sm:inline">${formatVND(b.amountVnd)}</span>
+                    <button onclick="openQrModal('${b.id}', ${b.status === 'paid'})" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${b.status === 'paid' ? 'bg-canvas border border-line text-ink-600' : 'bg-brand-700 text-white'}">
+                      ${b.status === 'paid' ? 'Xem HĐĐT' : 'Quét QR'}
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== SCREEN 2: RADIUS MAP ====================
+    function openGeoModal() {
+      document.getElementById('geoModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function handleGeo(allowed) {
+      document.getElementById('geoModal').classList.add('hidden');
+      showToast(allowed ? 'Đã định vị GPS: Xưởng Gom A' : 'Hiển thị bán kính mặc định khu vực (30 km)', allowed ? 'success' : 'error');
+      navigateTo('map');
+    }
+
+    function setRadius(val) { state.radiusKm = parseInt(val, 10); renderAppScreen(); }
+    function setMatFilter(m) { state.materialFilter = m; renderAppScreen(); }
+    function selectYard(id) { state.selectedYardId = id; renderAppScreen(); }
+    function openYardDetail(id) {
+      state.selectedYardId = id;
+      const y = state.yards.find(x => x.id === id);
+      state.splitTonnage = Math.min(25, y.availableTons);
+      navigateTo('detail');
+    }
+
+    function renderMap() {
+      const radiusSvgPx = Math.min(132, Math.max(42, (state.radiusKm / 50) * 132));
+      const materials = ['All', 'HDPE', 'PP', 'PET'];
+      const filteredYards = state.yards.filter(y =>
+        y.distanceKm <= state.radiusKm &&
+        (state.materialFilter === 'All' || y.material.includes(state.materialFilter))
+      );
+
+      return `
+        <div class="space-y-5 fade-in">
+          <!-- Top Control Bar -->
+          <div class="bg-white rounded-2xl p-4 border border-line shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex-1 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-ink-600">Bán kính quét: <strong class="font-mono text-brand-700">≤ ${state.radiusKm} km</strong></span>
+                <div class="flex gap-1.5">
+                  ${[5, 15, 30, 50].map(km => `
+                    <button onclick="setRadius(${km})" class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold transition ${state.radiusKm === km ? 'bg-brand-700 text-white' : 'bg-canvas text-ink-600 hover:bg-brand-50'}">${km}km</button>
+                  `).join('')}
+                </div>
+              </div>
+              <input type="range" min="5" max="50" value="${state.radiusKm}" oninput="setRadius(this.value)" class="w-full" />
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar lg:border-l lg:border-line lg:pl-4">
+              ${materials.map(m => `
+                <button onclick="setMatFilter('${m}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ${state.materialFilter === m ? 'bg-ink-900 text-white' : 'bg-canvas text-ink-600 hover:bg-brand-50'}">
+                  ${m === 'All' ? 'Tất cả' : m}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 2-Column Split on PC (60% Map / 40% Yard Cards) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Cartographic SVG Radar Map -->
+            <div class="lg:col-span-7 bg-[#EBF0EC] rounded-2xl border border-line overflow-hidden shadow-card relative" style="height: 440px;">
+              <svg viewBox="0 0 360 295" class="w-full h-full select-none">
+                <rect width="360" height="295" fill="#ECEFE9" />
+                <path d="M-10,65 Q110,85 185,40 T370,30" fill="none" stroke="#D1DFD8" stroke-width="18" />
+                <g stroke="#FFFFFF" stroke-linecap="round">
+                  <line x1="0" y1="150" x2="360" y2="150" stroke-width="6" />
+                  <line x1="180" y1="0" x2="180" y2="295" stroke-width="6" />
+                  <line x1="35" y1="0" x2="310" y2="295" stroke-width="3.5" />
+                  <line x1="330" y1="20" x2="45" y2="280" stroke-width="3.5" />
+                </g>
+
+                <circle cx="180" cy="150" r="${radiusSvgPx}" fill="#134230" fill-opacity="0.08" stroke="#134230" stroke-width="1.5" stroke-dasharray="4 4" />
+                <circle cx="180" cy="150" r="14" fill="#134230" class="radar-ring" />
+                <circle cx="180" cy="150" r="7" fill="#134230" stroke="#FFFFFF" stroke-width="2.5" />
+
+                <g transform="translate(180, 169)">
+                  <rect x="-42" y="-8" width="84" height="16" rx="8" fill="#141C18" />
+                  <text x="0" y="3" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="700">Xưởng Gom A</text>
+                </g>
+
+                ${state.yards.map(y => {
+                  const inR = y.distanceKm <= state.radiusKm && (state.materialFilter === 'All' || y.material.includes(state.materialFilter));
+                  const sel = y.id === state.selectedYardId;
+                  const fill = y.redFlags > 0 ? '#B91C1C' : '#134230';
+                  return `
+                    <g class="cursor-pointer" style="opacity:${inR ? 1 : 0.3}" onclick="selectYard('${y.id}')">
+                      ${sel ? `<circle cx="${y.mapX}" cy="${y.mapY}" r="16" fill="${fill}" fill-opacity="0.2" stroke="${fill}" stroke-width="1.5" />` : ''}
+                      <path d="M${y.mapX},${y.mapY + 11} C${y.mapX - 8},${y.mapY + 1} ${y.mapX - 10},${y.mapY - 11} ${y.mapX},${y.mapY - 11} C${y.mapX + 10},${y.mapY - 11} ${y.mapX + 8},${y.mapY + 1} ${y.mapX},${y.mapY + 11} Z" fill="${fill}" stroke="#FFFFFF" stroke-width="2" />
+                      <circle cx="${y.mapX}" cy="${y.mapY - 2}" r="2.8" fill="#FFFFFF" />
+                      <g transform="translate(${y.mapX}, ${y.mapY - 21})">
+                        <rect x="-42" y="-9" width="84" height="17" rx="5" fill="${sel ? '#141C18' : '#FFFFFF'}" stroke="${fill}" stroke-width="1" />
+                        <text x="0" y="2" text-anchor="middle" fill="${sel ? '#FFFFFF' : '#141C18'}" font-size="8" font-weight="700">${y.code} • ${y.availableTons}t</text>
+                      </g>
+                    </g>
+                  `;
+                }).join('')}
+              </svg>
+              <div class="absolute top-3 left-3 bg-white/95 px-3 py-1.5 rounded-xl border border-line text-[11px] font-semibold flex items-center gap-3">
+                <span class="flex items-center gap-1.5 text-brand-700"><span class="w-2 h-2 rounded-full bg-brand-700"></span>Đã xác thực</span>
+                <span class="flex items-center gap-1.5 text-red-700"><span class="w-2 h-2 rounded-full bg-red-700"></span>Có cờ đỏ</span>
+              </div>
+            </div>
+
+            <!-- Scrollable Yard Cards List -->
+            <div class="lg:col-span-5 space-y-3 lg:max-h-[440px] lg:overflow-y-auto pr-1">
+              <div class="text-xs font-bold text-ink-600 px-1">Tìm thấy ${filteredYards.length} vựa phù hợp</div>
+              ${filteredYards.map(y => {
+                const sel = y.id === state.selectedYardId;
+                return `
+                  <div onclick="selectYard('${y.id}')" class="cursor-pointer bg-white rounded-2xl p-3.5 border transition shadow-card ${sel ? 'border-brand-700 ring-1 ring-brand-700/20' : 'border-line hover:border-brand-600/40'}">
+                    <div class="flex gap-3">
+                      <img src="${y.thumb}" alt="${y.name}" class="w-20 h-20 rounded-xl object-cover border border-line shrink-0" />
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-mono text-[11px] font-bold text-brand-700">${y.code} • ${y.distanceKm} km</span>
+                          ${y.redFlags > 0
+                            ? '<span class="px-1.5 py-0.5 rounded bg-red-100 text-red-700 text-[10px] font-bold">1 Cờ đỏ</span>'
+                            : '<span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-600 text-[10px] font-bold">VNeID L2</span>'
+                          }
+                        </div>
+                        <h3 class="text-sm font-bold text-ink-900 truncate mt-0.5">${y.name}</h3>
+                        <p class="text-xs text-ink-600 mt-1">Trữ lượng: <strong class="font-mono text-ink-900">${y.availableTons}t ${y.material}</strong></p>
+                        <button onclick="event.stopPropagation(); openYardDetail('${y.id}')" class="mt-2 text-xs font-bold text-brand-700 hover:underline">
+                          Xem chi tiết & Tách đơn →
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== SCREEN 3: YARD DETAIL & ORDER SPLITTING ====================
+    function openLightbox(url, caption, meta) {
+      document.getElementById('lightboxImg').src = url;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightboxMeta').textContent = meta;
+      document.getElementById('photoLightbox').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeLightbox() {
+      document.getElementById('photoLightbox').classList.add('hidden');
+    }
+
+    function updateSplit(val) {
+      state.splitTonnage = parseInt(val, 10);
+      renderAppScreen();
+    }
+
+    function createSubOrder() {
+      const y = state.yards.find(x => x.id === state.selectedYardId) || state.yards[0];
+      const num = String(state.batches.length + 1).padStart(2, '0');
+      const code = `BATCH-${y.material.split('/')[0]}-${num}`;
+      state.batches.unshift({
+        id: code,
+        yardId: y.id,
+        yardName: y.name,
+        thumb: y.thumb,
+        material: y.material,
+        tons: state.splitTonnage,
+        amountVnd: state.splitTonnage * y.pricePerTonVnd,
+        status: 'pending',
+        alertTag: '80%',
+        createdAt: 'Vừa tạo',
+        invoiceSerial: `1C26TAA-00019${state.batches.length}`,
+        taxId: y.taxId,
+        bankName: y.bankName,
+        accountNo: y.accountNo
+      });
+      showToast(`Đã tạo lô con #${code} (${state.splitTonnage} tấn)`);
+      navigateTo('batches');
+    }
+
+    function renderYardDetail() {
+      const y = state.yards.find(x => x.id === state.selectedYardId) || state.yards[0];
+      const capPct = Math.round((y.availableTons / y.maxTons) * 100);
+      const nextCode = `#BATCH-${y.material.split('/')[0]}-${String(state.batches.length + 1).padStart(2, '0')}`;
+      const totalVnd = state.splitTonnage * y.pricePerTonVnd;
+      const presets = [15, 25, 30, 50].filter(v => v <= y.availableTons);
+
+      return `
+        <div class="space-y-5 fade-in">
+          <button onclick="navigateTo('map')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-600 hover:text-brand-700">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Quay lại Bản đồ vựa
+          </button>
+
+          <!-- 4-Photo Real Inspection Gallery (2x2 Mobile / 4 Cols PC, Click to Zoom Lightbox) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            ${y.photos.map(p => `
+              <div onclick="openLightbox('${p.url}', '${p.label} — ${y.name}', 'GPS: ${y.gps} • ${p.time}')" class="cursor-pointer group relative rounded-2xl overflow-hidden border border-line aspect-[16/11] bg-brand-900">
+                <img src="${p.url}" alt="${p.label}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.style.display='none'" />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-900/85 via-ink-900/40 to-transparent p-3 text-white">
+                  <div class="text-xs font-bold truncate">${p.label}</div>
+                  <div class="font-mono text-[10px] text-emerald-200 mt-0.5 flex items-center gap-1 truncate">
+                    <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i> ${p.time}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Left 7 cols: Trust & Capacity -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="bg-white rounded-2xl p-6 border border-line shadow-card space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <span class="font-mono text-xs font-bold text-brand-700">${y.code} • Cách ${y.distanceKm} km</span>
+                    <h1 class="text-xl font-extrabold text-ink-900 mt-1">${y.name}</h1>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[11px] text-ink-400">Dự kiến xuất lô</div>
+                    <div class="text-xs font-bold text-ink-900">${y.dispatchDate}</div>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-canvas border border-line flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5 text-xs text-ink-600">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-brand-600 shrink-0"></i>
+                    <span><strong>Xác thực pháp lý:</strong> VNeID L2 + CCCD gắn chip + GPKD (MST: <span class="font-mono">${y.taxId}</span>)</span>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-xl border ${y.redFlags > 0 ? 'bg-red-50 border-red-200 text-red-900' : 'bg-brand-50/70 border-brand-100 text-brand-900'} text-xs">
+                  <div class="font-bold flex items-center gap-1.5">
+                    <i data-lucide="${y.redFlags > 0 ? 'alert-triangle' : 'check-circle-2'}" class="w-4 h-4"></i>
+                    <span>${y.redFlags > 0 ? 'Cảnh báo: 1 Cờ đỏ lịch sử' : '0 Cờ đỏ — Lịch sử giao dịch minh bạch'}</span>
+                  </div>
+                  <p class="mt-1 opacity-85">${y.redFlags > 0 ? 'Ghi nhận 1 lần xuất lô trễ (+36h) và sai số độ ẩm 4.2% trong 90 ngày qua.' : 'Không có sai lệch phiếu cân hay trễ hạn giao hàng.'}</p>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1.5">
+                    <span class="text-ink-600">Trữ lượng khả dụng</span>
+                    <span class="font-mono text-brand-700">${y.availableTons}t ${y.material} / ${y.maxTons}t</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-canvas rounded-full overflow-hidden border border-line">
+                    <div class="h-full bg-brand-700 rounded-full" style="width:${capPct}%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 cols: Sticky Order Splitting Calculator -->
+            <div class="lg:col-span-5 lg:sticky lg:top-22 bg-white rounded-2xl p-6 border border-brand-700/30 shadow-card space-y-4">
+              <div>
+                <h2 class="text-base font-extrabold text-ink-900">Tách đơn & Xoay vòng vốn</h2>
+                <p class="text-xs text-ink-600 mt-0.5">Chọn sản lượng phù hợp hạn mức 50 tấn/chu kỳ của Xưởng A.</p>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-2">
+                  <span class="text-ink-600">Sản lượng tách lô</span>
+                  <span class="font-mono text-base text-brand-700">${state.splitTonnage} Tấn</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2 mb-3">
+                  ${presets.map(v => `
+                    <button onclick="updateSplit(${v})" class="py-2 rounded-xl font-mono text-xs font-bold border transition ${state.splitTonnage === v ? 'bg-brand-700 text-white border-brand-700' : 'bg-canvas text-ink-600 border-line'}">${v}t</button>
+                  `).join('')}
+                </div>
+                <input type="range" min="5" max="${y.availableTons}" step="5" value="${state.splitTonnage}" oninput="updateSplit(this.value)" class="w-full" />
+              </div>
+
+              <div class="p-4 rounded-xl bg-canvas border border-line space-y-2 text-xs">
+                <div class="flex justify-between"><span class="text-ink-600">Mã lô tự động:</span><span class="font-mono font-bold text-ink-900">${nextCode}</span></div>
+                <div class="flex justify-between"><span class="text-ink-600">Thanh toán dự kiến:</span><span class="font-mono font-bold text-brand-700">${formatVND(totalVnd)}</span></div>
+              </div>
+
+              <button onclick="createSubOrder()" class="w-full py-3.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition">
+                Xác nhận tách lô & Tạo mã
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== SCREEN 4: BATCHES & VIETQR ====================
+    function setBatchFilter(f) { state.batchFilter = f; renderAppScreen(); }
+
+    function openQrModal(batchId, viewReceipt = false) {
+      const b = state.batches.find(x => x.id === batchId);
+      if (!b) return;
+      const card = document.getElementById('qrModalCard');
+
+      if (viewReceipt || b.status === 'paid') {
+        card.innerHTML = renderInvoiceHTML(b);
+      } else {
+        card.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <h3 class="text-base font-bold text-ink-900">Thanh toán trực tiếp VietQR</h3>
+                <p class="text-xs text-ink-400">Quét mã hoặc mô phỏng chuyển khoản SePay</p>
+              </div>
+              <button onclick="closeQrModal()" class="p-1.5 rounded-lg hover:bg-canvas text-ink-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-canvas border border-line flex flex-col items-center">
+              <div class="bg-white p-3 rounded-xl border border-line">
+                <svg viewBox="0 0 120 120" class="w-40 h-40">
+                  <rect width="120" height="120" fill="#FFFFFF" />
+                  <rect x="8" y="8" width="30" height="30" fill="none" stroke="#141C18" stroke-width="5" />
+                  <rect x="16" y="16" width="14" height="14" fill="#141C18" />
+                  <rect x="82" y="8" width="30" height="30" fill="none" stroke="#141C18" stroke-width="5" />
+                  <rect x="90" y="16" width="14" height="14" fill="#141C18" />
+                  <rect x="8" y="82" width="30" height="30" fill="none" stroke="#141C18" stroke-width="5" />
+                  <rect x="16" y="90" width="14" height="14" fill="#141C18" />
+                  <g fill="#141C18">
+                    <rect x="46" y="10" width="6" height="6" /><rect x="58" y="10" width="12" height="6" />
+                    <rect x="46" y="22" width="12" height="6" /><rect x="66" y="22" width="6" height="12" />
+                    <rect x="10" y="46" width="12" height="6" /><rect x="28" y="46" width="6" height="12" />
+                    <rect x="82" y="46" width="12" height="6" /><rect x="102" y="46" width="10" height="12" />
+                    <rect x="46" y="82" width="12" height="6" /><rect x="66" y="82" width="6" height="14" />
+                    <rect x="82" y="86" width="14" height="6" /><rect x="86" y="100" width="24" height="12" />
+                  </g>
+                  <rect x="46" y="46" width="28" height="28" rx="6" fill="#134230" />
+                  <text x="60" y="63" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800">QR</text>
+                </svg>
+              </div>
+              <div class="font-mono text-lg font-extrabold text-brand-700 mt-3">${formatVND(b.amountVnd)}</div>
+              <div class="text-xs text-ink-600">${b.bankName} • STK: <span class="font-mono font-bold">${b.accountNo}</span></div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-brand-50 border border-brand-100 text-[11px] text-brand-900 leading-relaxed">
+              <strong>Cam kết Zero-Custody:</strong> Tiền chuyển thẳng vào tài khoản ngân hàng của ${b.yardName}. PLASTCONNECT không giữ tiền trung gian.
+            </div>
+
+            <button onclick="simulateQrPay('${b.id}')" class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs transition">
+              Mô phỏng chuyển khoản & Xuất HĐĐT
+            </button>
+          </div>
+        `;
+      }
+      document.getElementById('qrModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function simulateQrPay(batchId) {
+      const b = state.batches.find(x => x.id === batchId);
+      if (!b) return;
+      b.status = 'paid';
+      state.collectedTons = Math.min(state.factoryTargetTons, state.collectedTons + b.tons);
+      state.notifications.unshift({
+        id: 'N' + Date.now(),
+        type: 'payment',
+        title: `Tiền vào SePay #${b.id}: ${formatVND(b.amountVnd)}`,
+        desc: `Đã đối soát tự động cho ${b.yardName} và phát hành HĐĐT ${b.invoiceSerial}.`,
+        time: 'Vừa xong',
+        read: false
+      });
+      document.getElementById('qrModalCard').innerHTML = renderInvoiceHTML(b);
+      lucide.createIcons();
+      syncAppChrome();
+      renderAppScreen();
+      showToast('Đã thanh toán & phát hành Hóa đơn điện tử!');
+    }
+
+    function renderInvoiceHTML(b) {
+      return `
+        <div class="space-y-4 fade-in">
+          <div class="text-center">
+            <div class="w-12 h-12 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center mx-auto mb-2.5">
+              <i data-lucide="file-check-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-ink-900">Hóa Đơn Điện Tử (HĐĐT)</h3>
+            <p class="text-xs text-ink-400">Đã ghi nhận vào Sổ cái PostgreSQL Append-Only</p>
+          </div>
+          <div class="p-4 rounded-xl bg-canvas border border-dashed border-line space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-ink-400">Ký hiệu HĐĐT:</span><span class="font-mono font-bold text-ink-900">${b.invoiceSerial}</span></div>
+            <div class="flex justify-between"><span class="text-ink-400">Mã lô:</span><span class="font-mono font-bold text-brand-700">#${b.id}</span></div>
+            <div class="flex justify-between"><span class="text-ink-400">Đơn vị bán:</span><span class="font-bold text-ink-900">${b.yardName}</span></div>
+            <div class="flex justify-between"><span class="text-ink-400">Mã số thuế:</span><span class="font-mono text-ink-600">${b.taxId}</span></div>
+            <div class="flex justify-between"><span class="text-ink-400">Sản lượng:</span><span class="font-bold text-ink-900">${b.tons} Tấn ${b.material}</span></div>
+            <div class="flex justify-between pt-2 border-t border-line text-sm"><span class="font-bold">Tổng cộng:</span><span class="font-mono font-extrabold text-brand-700">${formatVND(b.amountVnd)}</span></div>
+          </div>
+          <button onclick="closeQrModal()" class="w-full py-2.5 rounded-xl bg-ink-900 text-white text-xs font-bold">Đóng</button>
+        </div>
+      `;
+    }
+
+    function closeQrModal() { document.getElementById('qrModal').classList.add('hidden'); }
+
+    function renderBatches() {
+      const list = state.batches.filter(b => state.batchFilter === 'all' || b.status === state.batchFilter);
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="flex items-center gap-2 border-b border-line pb-3">
+            ${[
+              { id: 'all', label: 'Tất cả' },
+              { id: 'pending', label: 'Chờ thanh toán' },
+              { id: 'paid', label: 'Đã xuất HĐĐT' }
+            ].map(t => `
+              <button onclick="setBatchFilter('${t.id}')" class="px-4 py-1.5 rounded-full text-xs font-bold transition ${state.batchFilter === t.id ? 'bg-brand-700 text-white' : 'bg-white border border-line text-ink-600 hover:bg-brand-50'}">${t.label}</button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${list.map(b => `
+              <div class="bg-white rounded-2xl p-5 border border-line shadow-card flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                  <div class="flex items-start gap-3">
+                    <img src="${b.thumb}" alt="" class="w-14 h-14 rounded-xl object-cover border border-line shrink-0" />
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-xs font-bold text-ink-900">#${b.id}</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${b.status === 'paid' ? 'bg-brand-50 text-brand-600' : 'bg-red-100 text-red-700'}">
+                          ${b.status === 'paid' ? 'Đã xuất HĐĐT' : 'Chờ VietQR'}
+                        </span>
+                      </div>
+                      <h3 class="text-sm font-bold text-ink-900 truncate mt-0.5">${b.yardName}</h3>
+                      <div class="text-xs text-ink-400">${b.tons} Tấn ${b.material} • ${b.createdAt}</div>
+                    </div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-canvas border border-line text-xs text-ink-600 space-y-1">
+                    <div class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-600"></i> Phiếu cân 2 bên đã xác nhận (${b.tons}.00t)</div>
+                    <div class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-600"></i> Ảnh thực tế khóa GPS & Timestamp</div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-line">
+                  <span class="font-mono text-base font-extrabold text-brand-700">${formatVND(b.amountVnd)}</span>
+                  <button onclick="openQrModal('${b.id}', ${b.status === 'paid'})" class="px-4 py-2 rounded-xl text-xs font-bold transition ${b.status === 'paid' ? 'bg-canvas border border-line text-ink-900 hover:bg-brand-50' : 'bg-brand-700 hover:bg-brand-800 text-white'}">
+                    ${b.status === 'paid' ? 'Xem HĐĐT' : 'Quét QR thanh toán'}
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== SCREEN 5: LISTINGS ====================
+    function openListingModal() {
+      const picker = document.getElementById('lstPhotoPicker');
+      const opts = [
+        PHOTOS.bales,
+        PHOTOS.sorted,
+        PHOTOS.warehouse,
+        PHOTOS.recycling,
+        PHOTOS.petBales,
+        PHOTOS.petStacked,
+        PHOTOS.truck,
+        PHOTOS.logistics
+      ];
+      picker.innerHTML = opts.map(url => `
+        <button type="button" onclick="selectListingPhoto('${url}')" class="relative rounded-xl overflow-hidden aspect-square border-2 transition ${state.selectedListingPhoto === url ? 'border-brand-700 ring-2 ring-brand-700/25' : 'border-transparent hover:opacity-90'}">
+          <img src="${url}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+        </button>
+      `).join('');
+      document.getElementById('listingModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function selectListingPhoto(url) {
+      state.selectedListingPhoto = url;
+      openListingModal();
+    }
+
+    function closeListingModal() { document.getElementById('listingModal').classList.add('hidden'); }
+
+    function submitListing(e) {
+      e.preventDefault();
+      state.listings.unshift({
+        id: 'LST-' + String(Date.now()).slice(-3),
+        type: document.getElementById('lstType').value,
+        material: document.getElementById('lstMaterial').value,
+        title: document.getElementById('lstTitle').value.trim(),
+        tons: parseInt(document.getElementById('lstTons').value, 10),
+        priceVnd: parseInt(document.getElementById('lstPrice').value, 10),
+        province: state.user.province,
+        thumb: state.selectedListingPhoto,
+        createdAt: 'Vừa đăng'
+      });
+      closeListingModal();
+      document.getElementById('lstTitle').value = '';
+      renderAppScreen();
+      showToast('Đã đăng tin thành công!');
+    }
+
+    function deleteListing(id) {
+      state.listings = state.listings.filter(x => x.id !== id);
+      renderAppScreen();
+      showToast('Đã xóa tin đăng');
+    }
+
+    function renderListings() {
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm text-ink-600">Quản lý tin bán nguồn hàng nhựa và nhu cầu mua gom của đơn vị.</p>
+            <button onclick="openListingModal()" class="px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold shrink-0">+ Đăng tin mới</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${state.listings.map(l => `
+              <div class="bg-white rounded-2xl border border-line shadow-card overflow-hidden flex flex-col sm:flex-row">
+                <img src="${l.thumb}" alt="" class="w-full sm:w-36 h-40 sm:h-auto object-cover shrink-0" />
+                <div class="p-4 flex-1 flex flex-col justify-between space-y-2.5">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-2 py-0.5 rounded text-[10px] font-bold ${l.type === 'sell' ? 'bg-brand-50 text-brand-700' : 'bg-amber-50 text-amber-800'}">${l.type === 'sell' ? 'Nguồn hàng bán' : 'Nhu cầu mua'}</span>
+                      <span class="font-mono text-xs font-bold text-ink-400">${l.tons}t ${l.material}</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-ink-900 mt-1.5 leading-snug">${l.title}</h3>
+                    <div class="font-mono text-sm font-extrabold text-brand-700 mt-1">${formatVND(l.priceVnd)} <span class="font-sans text-[11px] font-normal text-ink-400">/ tấn</span></div>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-line text-xs text-ink-400">
+                    <span>${l.province} • ${l.createdAt}</span>
+                    <button onclick="deleteListing('${l.id}')" class="text-ink-400 hover:text-red-700"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== SCREEN 6: PROFILE & MST (WITH LIVE PREVIEW) ====================
+    function updateProfile(field, value) {
+      state.user[field] = value;
+      syncAppChrome();
+      const preview = document.getElementById('liveProfilePreview');
+      if (preview) { preview.innerHTML = buildProfilePreviewHTML(); lucide.createIcons(); }
+    }
+
+    function lookupMst() {
+      if (!state.user.taxId || state.user.taxId.length < 10) {
+        showToast('Vui lòng nhập MST hợp lệ (tối thiểu 10 số)', 'error');
+        return;
+      }
+      state.user.displayName = 'Công ty TNHH Tái Chế Nhựa Minh Tâm';
+      state.user.province = 'Đồng Nai';
+      syncAppChrome();
+      renderAppScreen();
+      showToast(`Tra cứu thành công MST ${state.user.taxId}!`);
+    }
+
+    function addPhone() {
+      const inp = document.getElementById('addPhoneInp');
+      const val = inp ? inp.value.trim() : '';
+      if (!val) return showToast('Vui lòng nhập số điện thoại', 'error');
+      if (state.user.phones.length >= 5) return showToast('Tối đa 5 số điện thoại', 'error');
+      state.user.phones.push(val);
+      renderAppScreen();
+      showToast('Đã thêm số điện thoại');
+    }
+
+    function removePhone(idx) {
+      state.user.phones.splice(idx, 1);
+      renderAppScreen();
+    }
+
+    async function testBackendEndpoint(endpoint) {
+      try {
+        const res = await apiFetch(endpoint, { method: 'GET' });
+        state.backendOnline = true;
+        updateBackendBadges();
+        state.apiTestResult = {
+          endpoint,
+          status: res.status,
+          ok: res.ok,
+          body: res.data
+        };
+      } catch (e) {
+        state.backendOnline = false;
+        updateBackendBadges();
+        state.apiTestResult = {
+          endpoint,
+          status: 0,
+          ok: false,
+          body: { detail: `Không thể kết nối tới ${API_BASE}${endpoint}` }
+        };
+      }
+      renderAppScreen();
+    }
+
+    function buildProfilePreviewHTML() {
+      return `
+        <div class="space-y-4">
+          <div class="relative -mx-6 -mt-6 mb-4 h-28 rounded-t-2xl overflow-hidden bg-brand-900">
+            <img src="${PHOTOS.warehouse}" alt="Kho xưởng đơn vị" class="w-full h-full object-cover opacity-65" onerror="this.style.display='none'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-900/80 via-transparent to-transparent"></div>
+            <span class="absolute bottom-2.5 left-4 px-2 py-0.5 rounded bg-white/15 backdrop-blur-xs text-white text-[10px] font-semibold">Kho xưởng đã xác thực</span>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-full bg-brand-700 text-white font-extrabold text-lg flex items-center justify-center shrink-0">
+              ${getInitials(state.user.displayName)}
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-ink-900">${state.user.displayName || 'Chưa đặt tên'}</h3>
+              <div class="text-xs text-brand-600 font-semibold mt-0.5">${getRoleLabel(state.user.role)} • VNeID L2</div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-line space-y-2 text-xs text-ink-600">
+            <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-ink-400"></i> ${state.user.province}</div>
+            <div class="flex items-center gap-2"><i data-lucide="file-badge" class="w-4 h-4 text-ink-400"></i> <span class="font-mono">MST: ${state.user.taxId}</span></div>
+            <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-ink-400"></i> <span class="font-mono">${state.user.primaryPhone}</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfile() {
+      const inviteUrl = `https://plastconnect.vn/invite/${state.user.inviteCode}`;
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start fade-in">
+          <!-- Left 8 cols: Form -->
+          <div class="lg:col-span-8 space-y-5">
+            <div class="bg-white rounded-2xl p-6 border border-line shadow-card space-y-4">
+              <h2 class="text-base font-bold text-ink-900">Thông tin hiển thị & Tra cứu MST</h2>
+              <div>
+                <label class="block text-xs font-semibold text-ink-600 mb-1">Tên hiển thị</label>
+                <input type="text" value="${state.user.displayName}" oninput="updateProfile('displayName', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-brand-700" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-ink-600 mb-1">Mã số thuế</label>
+                  <div class="flex gap-2">
+                    <input type="text" value="${state.user.taxId}" oninput="updateProfile('taxId', this.value)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-line text-sm font-mono focus:outline-none focus:border-brand-700" />
+                    <button onclick="lookupMst()" class="px-3.5 py-2 rounded-xl bg-brand-50 text-brand-700 text-xs font-bold hover:bg-brand-100 shrink-0">Tra cứu MST</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-ink-600 mb-1">Tỉnh / Thành phố</label>
+                  <select onchange="updateProfile('province', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-brand-700">
+                    ${['Đồng Nai', 'Bình Dương', 'TP. Hồ Chí Minh', 'Long An', 'Hà Nội'].map(p => `<option value="${p}" ${state.user.province === p ? 'selected' : ''}>${p}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sổ số điện thoại -->
+            <div class="bg-white rounded-2xl p-6 border border-line shadow-card space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-base font-bold text-ink-900">Sổ số điện thoại</h2>
+                <span class="font-mono text-xs font-bold text-brand-700">${state.user.phones.length}/5 số</span>
+              </div>
+              <div class="space-y-2">
+                ${state.user.phones.map((p, i) => `
+                  <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-canvas border border-line text-xs">
+                    <span class="font-mono font-semibold text-ink-900">${p}</span>
+                    <button onclick="removePhone(${i})" class="text-ink-400 hover:text-red-700 font-semibold">Xóa</button>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="flex gap-2">
+                <input id="addPhoneInp" type="text" placeholder="Nhập thêm SĐT..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-brand-700" />
+                <button onclick="addPhone()" class="px-4 py-2.5 rounded-xl bg-brand-700 text-white text-xs font-bold">+ Thêm số</button>
+              </div>
+            </div>
+
+            <!-- Link mời Zalo -->
+            <div class="bg-white rounded-2xl p-6 border border-line shadow-card space-y-3">
+              <h2 class="text-base font-bold text-ink-900">Link mời Zalo cho Vựa / CTV</h2>
+              <p class="text-xs text-ink-600">Gửi link này để Vựa vệ tinh đăng nhập OTP và tự động liên kết với Xưởng của bạn.</p>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" readonly value="${inviteUrl}" class="flex-1 px-3.5 py-2.5 rounded-xl bg-canvas border border-line font-mono text-xs text-ink-600" />
+                <button onclick="copyText('${inviteUrl}', 'Đã sao chép link mời Zalo!')" class="px-4 py-2.5 rounded-xl bg-ink-900 text-white text-xs font-bold">Sao chép link</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 4 cols: Live Preview + Plan -->
+          <div class="lg:col-span-4 lg:sticky lg:top-22 space-y-4">
+            <div class="bg-white rounded-2xl p-6 border border-line shadow-card overflow-hidden">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ink-400 mb-4 relative z-10">Xem trước trang của bạn</div>
+              <div id="liveProfilePreview">${buildProfilePreviewHTML()}</div>
+            </div>
+
+            <div class="bg-brand-700 text-white rounded-2xl p-5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-white/15">GÓI ${state.user.plan || 'PRO'}</span>
+                <span class="text-xs text-brand-100">Đang hoạt động</span>
+              </div>
+              <div class="text-sm font-bold">Không giới hạn kỳ gom & HĐĐT</div>
+              <p class="text-xs text-brand-100/85">Đã mở khóa đối soát 4-way tự động và tra cứu MST không giới hạn.</p>
+            </div>
+
+            <!-- Backend 3 FastAPI Live Tester -->
+            <div class="bg-white rounded-2xl p-5 border border-line shadow-card space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-ink-900">Kết nối Backend 3 (FastAPI)</h3>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${state.backendOnline ? 'bg-brand-50 text-brand-600' : 'bg-amber-50 text-amber-800'}">
+                  <span class="w-1.5 h-1.5 rounded-full ${state.backendOnline ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
+                  ${state.backendOnline ? 'Online' : 'Offline'}
+                </span>
+              </div>
+              <div class="p-3 rounded-xl bg-canvas border border-line space-y-1.5 text-xs">
+                <div class="flex justify-between">
+                  <span class="text-ink-400">Vai trò JWT:</span>
+                  <span class="font-mono font-bold text-brand-700">${state.user.role}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-ink-400">Trạng thái Token:</span>
+                  <span class="font-mono font-bold ${localStorage.getItem('pc_access_token') ? 'text-brand-600' : 'text-ink-400'}">
+                    ${localStorage.getItem('pc_access_token') ? 'Đã lưu JWT' : 'Chưa có (Demo)'}
+                  </span>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 gap-2">
+                <button onclick="testBackendEndpoint('/me')" class="w-full py-2.5 px-3 rounded-xl border border-line hover:border-brand-700 hover:bg-brand-50 text-xs font-bold text-ink-900 transition">
+                  Test GET /me
+                </button>
+                <button onclick="testBackendEndpoint('/factory-only')" class="w-full py-2.5 px-3 rounded-xl bg-ink-900 hover:bg-brand-800 text-white text-xs font-bold transition">
+                  Test quyền Nhà máy (/factory-only)
+                </button>
+              </div>
+              ${state.apiTestResult ? `
+                <div class="p-3 rounded-xl border text-[11px] font-mono break-all ${state.apiTestResult.ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-800'}">
+                  <div class="font-bold mb-1">
+                    ${state.apiTestResult.status === 200 ? '200 OK' : (state.apiTestResult.status === 403 ? '403 Forbidden' : (state.apiTestResult.status || 'Network Error'))} • ${state.apiTestResult.endpoint}
+                  </div>
+                  <pre class="whitespace-pre-wrap text-[10px]">${JSON.stringify(state.apiTestResult.body, null, 2)}</pre>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== SCREEN 7: LEDGER & KYC ====================
+    function renderLedger() {
+      const paid = state.batches.filter(b => b.status === 'paid');
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-line shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-brand-700 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold text-ink-900">Hồ sơ Xưởng A — Đã xác thực VNeID Mức 2</div>
+                <div class="text-xs text-ink-600">CCCD gắn chip + GPKD + 0 Cờ đỏ • Hạn mức giao dịch đầy đủ</div>
+              </div>
+            </div>
+            <span class="font-mono text-[11px] font-bold px-3 py-1.5 rounded-lg bg-canvas border border-line text-ink-600 self-start sm:self-center">PostgreSQL RLS • Append-Only</span>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-line shadow-card overflow-hidden">
+            <div class="px-6 py-4 border-b border-line">
+              <h2 class="text-sm font-bold text-ink-900">Sổ cái thanh toán & Hóa đơn điện tử</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-canvas border-b border-line text-ink-400 uppercase text-[11px]">
+                    <th class="py-3 px-6">Mã lô</th>
+                    <th class="py-3 px-4">Đơn vị bán</th>
+                    <th class="py-3 px-4">Ký hiệu HĐĐT</th>
+                    <th class="py-3 px-4 text-right">Giá trị</th>
+                    <th class="py-3 px-6 text-right">Chứng từ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-line">
+                  ${paid.map(b => `
+                    <tr class="hover:bg-canvas/50">
+                      <td class="py-3.5 px-6 font-mono font-bold text-ink-900">#${b.id}</td>
+                      <td class="py-3.5 px-4 font-semibold text-ink-900">${b.yardName} (${b.tons}t)</td>
+                      <td class="py-3.5 px-4 font-mono text-ink-600">${b.invoiceSerial}</td>
+                      <td class="py-3.5 px-4 text-right font-mono font-bold text-brand-700">${formatVND(b.amountVnd)}</td>
+                      <td class="py-3.5 px-6 text-right">
+                        <button onclick="openQrModal('${b.id}', true)" class="text-brand-700 font-bold hover:underline">Xem HĐĐT</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== NOTIFICATION DRAWER & MOBILE SHEET ====================
+    function toggleNotifDrawer() {
+      const el = document.getElementById('notifDrawerBackdrop');
+      el.classList.toggle('hidden');
+      if (!el.classList.contains('hidden')) renderNotifDrawer();
+    }
+
+    function markNotifRead(id) {
+      const n = state.notifications.find(x => x.id === id);
+      if (n) n.read = true;
+      syncAppChrome();
+      renderNotifDrawer();
+    }
+
+    function markAllNotifsRead() {
+      state.notifications.forEach(n => n.read = true);
+      syncAppChrome();
+      renderNotifDrawer();
+      showToast('Đã đánh dấu tất cả thông báo là đã đọc');
+    }
+
+    function renderNotifDrawer() {
+      const list = document.getElementById('notifDrawerList');
+      list.innerHTML = state.notifications.map(n => `
+        <div onclick="markNotifRead('${n.id}')" class="cursor-pointer p-4 transition ${n.read ? 'bg-white hover:bg-canvas' : 'bg-brand-50/50 hover:bg-brand-50'}">
+          <div class="flex items-start justify-between gap-2">
+            <h4 class="text-xs ${n.read ? 'font-semibold text-ink-900' : 'font-extrabold text-ink-900'}">${n.title}</h4>
+            <span class="text-[10px] text-ink-400 shrink-0">${n.time}</span>
+          </div>
+          <p class="text-xs text-ink-600 mt-1 leading-relaxed">${n.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function toggleMobileMoreSheet() {
+      document.getElementById('mobileMoreSheet').classList.toggle('hidden');
+      lucide.createIcons();
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', async () => {
+      switchTopView('landing');
+      const online = await pingBackend(false);
+      const token = localStorage.getItem('pc_access_token');
+      if (online && token) {
+        try {
+          const res = await apiFetch('/me', { method: 'GET' });
+          if (res.ok && res.data) {
+            state.user.displayName = res.data.name || res.data.phone;
+            state.user.role = res.data.role || state.user.role;
+            state.user.primaryPhone = res.data.phone || state.user.primaryPhone;
+            state.user.plan = res.data.plan_type || 'FREE';
+            switchTopView('app');
+            syncAppChrome();
+            navigateTo('home');
+            showToast(`Đã khôi phục phiên đăng nhập (${state.user.role})`);
+          } else if (res.status === 401) {
+            localStorage.removeItem('pc_access_token');
+          }
+        } catch (e) {
+          // Giữ nguyên ở landingView nếu lỗi mạng
+        }
+      }
+    });
+  </script>
+  <div id="pcBar"></div>
+  <script>
+  (() => {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bar = document.getElementById('pcBar');
+    addEventListener('scroll', () => {
+      const m = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`;
+    }, { passive: true });
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.pc-rv').forEach(e => e.classList.add('pc-on'));
+      return;
+    }
+    const io = new IntersectionObserver(list => list.forEach(x => {
+      if (!x.isIntersecting) return;
+      const el = x.target;
+      el.classList.add('pc-on');
+      io.unobserve(el);
+      if (!calm) el.querySelectorAll('[data-kg]').forEach(n => {
+        const end = +n.dataset.kg, t0 = performance.now();
+        const step = t => {
+          const p = Math.max(0, Math.min((t - t0) / 1500, 1));
+          n.textContent = Math.round(end * (1 - (1 - p) ** 3)).toLocaleString('vi-VN');
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }), { threshold: .2 });
+    document.querySelectorAll('#solutions .grid>div,#workflow .grid>div,#governance>div').forEach((e, i) => {
+      e.classList.add('pc-rv');
+      e.style.transitionDelay = (i % 4) * .12 + 's';
+    });
+    document.querySelectorAll('.pc-rv').forEach(e => io.observe(e));
+  })();
+  </script>
+</body>
+</html>
